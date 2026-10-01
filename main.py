@@ -108,13 +108,11 @@ def docx_to_pdf(docx_path: str | Path, out_pdf_dir: str | Path | None = None) ->
 
 def resolve_artifact_paths(template_path: Path, payload: dict, base_out: Path = Path("output")) -> tuple[Path, Path]:
     """Define automaticamente a pasta de destino organizada por formato e tipo."""
-    # Tipo de artefato: datacard ou modelcard
     if "modelcard" in template_path.name.lower() or "nome_modelo" in payload:
         artifact_type = "modelcard"
     else:
         artifact_type = "datacard"
 
-    # Idioma: pt ou en
     lang = "en" if "_en" in template_path.name.lower() else "pt"
     file_stem = f"{artifact_type}_{lang}"
 
@@ -137,30 +135,41 @@ def generate_artifact(template_path: str | Path, payload: dict, base_out: Path =
     return artifacts
 
 
+def run_pipeline_for_json(json_file: Path, templates_dir: Path, output_dir: Path):
+    payload = json.loads(json_file.read_text(encoding="utf-8"))
+    is_model = "modelcard" in json_file.name.lower() or "nome_modelo" in payload
+    is_en = "_en" in json_file.name.lower()
+
+    if is_model:
+        template = templates_dir / ("modelcard_template_en.docx" if is_en else "modelcard_template_pt.docx")
+    else:
+        template = templates_dir / ("datacard_template_en.docx" if is_en else "datacard_template_pt.docx")
+
+    files = generate_artifact(template, payload, output_dir)
+    print(f"Gerado com sucesso a partir de '{json_file}':")
+    for fmt, path in files.items():
+        print(f" - [{fmt.upper()}] {path}")
+
+
 if __name__ == "__main__":
     templates_dir = Path("templates")
     output_dir = Path("output")
+    payloads_dir = Path("payloads")
 
-    # Carrega o JSON informado via argumento ou usa o padrão PT
-    json_path = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].endswith(".json") else Path("payload_datacard_pt.json")
+    # Opção para gerar todos de uma vez: python gerar_artefato.py --all
+    if len(sys.argv) > 1 and sys.argv[1] == "--all":
+        all_json = sorted(payloads_dir.glob("*/*.json"))
+        for jf in all_json:
+            run_pipeline_for_json(jf, templates_dir, output_dir)
+        sys.exit(0)
+
+    # Execução para um arquivo específico ou padrão
+    if len(sys.argv) > 1 and sys.argv[1].endswith(".json"):
+        json_path = Path(sys.argv[1])
+    else:
+        json_path = payloads_dir / "datacard" / "datacard_pt.json"
+
     if not json_path.exists():
         sys.exit(f"Arquivo de dados não encontrado: {json_path}")
 
-    payload = json.loads(json_path.read_text(encoding="utf-8"))
-
-    # Template especificado ou detectado automaticamente
-    if len(sys.argv) > 2 and sys.argv[2].endswith(".docx"):
-        template_file = Path(sys.argv[2])
-    else:
-        is_model = "nome_modelo" in payload
-        is_en = "_en" in json_path.name.lower()
-        if is_model:
-            template_file = templates_dir / ("modelcard_template_en.docx" if is_en else "modelcard_template_pt.docx")
-        else:
-            template_file = templates_dir / ("datacard_template_en.docx" if is_en else "datacard_template_pt.docx")
-
-    files = generate_artifact(template_file, payload, output_dir)
-
-    print(f"Gerado com sucesso a partir de '{json_path}':")
-    for fmt, path in files.items():
-        print(f" - [{fmt.upper()}] {path}")
+    run_pipeline_for_json(json_path, templates_dir, output_dir)
