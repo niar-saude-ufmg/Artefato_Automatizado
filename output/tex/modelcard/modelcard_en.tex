@@ -1,0 +1,414 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,
+  left=1.27cm,
+  right=1.27cm,
+  top=1.85cm,
+  bottom=1.27cm,
+  headheight=21pt,
+  headsep=0.25cm,
+  footskip=0.6cm
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage{needspace}
+\usepackage{ifthen}
+\usepackage{xurl}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ==============================================================================
+% Paleta de Cores Institucional - FIAR / CIIA UFMG
+% ==============================================================================
+\definecolor{NavyBluePrimary}{HTML}{1B3A6B}
+\definecolor{AccentBlue}{HTML}{2D6DB5}
+\definecolor{LightBlueBg}{HTML}{D6E4F4}
+\definecolor{LightBlueText}{HTML}{B0C8E8}
+\definecolor{TableBorder}{HTML}{B0BEC5}
+\definecolor{DarkText}{HTML}{1A1A2E}
+\definecolor{MutedText}{HTML}{5A6070}
+\definecolor{WarnBg}{HTML}{FDECEA}
+\definecolor{WarnBorder}{HTML}{8B1A1A}
+\definecolor{InfoBg}{HTML}{E8F5E9}
+\definecolor{InfoBorder}{HTML}{1B6B3A}
+\definecolor{YellowBg}{HTML}{FFF9C4}
+\definecolor{YellowBorder}{HTML}{7A6000}
+\definecolor{OptBadgeBg}{HTML}{FFF9C4}
+\definecolor{OptBadgeText}{HTML}{7A6000}
+\definecolor{BadgeBg}{HTML}{D6E4F4}
+\definecolor{FootBg}{HTML}{F5F7FA}
+
+% ==============================================================================
+% Cabeçalho e Rodapé com Linha Divisória
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textbf{\textcolor{NavyBluePrimary}{MODEL CARD}}\;\;\textcolor{MutedText}{\textbar{}\;\;FIAR $\cdot$ CIIA UFMG}}
+\fancyhead[R]{\fontsize{9}{11}\selectfont\textcolor{MutedText}{Version: 2.4.1\;\;{\small\textbar}\;\;Page\ \thepage}}
+\renewcommand{\headrulewidth}{0.75pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBluePrimary}\leaders\hrule height 0.75pt\hfill}}
+
+% Macro para variáveis de preenchimento
+\providecommand{\var}[1]{\textcolor{NavyBluePrimary}{\textsf{\{\{#1\}\}}}}
+
+% ==============================================================================
+% Componentes Visuais do Documento
+% ==============================================================================
+
+% Hero Banner
+\newcommand{\herobanner}[4]{%
+  \vspace*{-2pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=14pt,bottom=14pt,left=14pt,right=14pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{26}{30}\selectfont\bfseries\textcolor{white}{#1}}\par\vspace{4pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{12}{15}\selectfont\textcolor{LightBlueText}{#2}}\par\vspace{10pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{10}{13}\selectfont\textcolor{LightBlueText}{#3}}\par\vspace{2pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{18}{22}\selectfont\itshape\textcolor{white}{\begingroup\color{white}#4\endgroup}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Faixa de Seção Principal
+\newcommand{\sectionbanner}[2]{%
+  \needspace{3.5cm}%
+  \vspace{5pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{8.5}{11}\selectfont\bfseries\textcolor{LightBlueText}{#1}}\par\vspace{1pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{13}{16}\selectfont\bfseries\textcolor{white}{#2}}
+  \end{tcolorbox}%
+  \nopagebreak\vspace{2pt}%
+}
+
+% Faixa de Subseção com Badge de Obrigatoriedade (Tabela plana 2 células idêntica ao DOCX)
+\newcommand{\subsectionbanner}[2]{%
+  \needspace{2.5cm}%
+  \vspace{4pt}%
+  \bgroup
+  \setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.0}%
+  \ifthenelse{\equal{#2}{}}{%
+    \noindent\begin{tabularx}{\textwidth}{@{}X@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} \\
+    \end{tabularx}%
+  }{%
+    \noindent\begin{tabularx}{\textwidth}{@{}p{0.847\textwidth}@{}p{0.153\textwidth}@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{0.847\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} &
+      \ifthenelse{\equal{#2}{OPCIONAL} \OR \equal{#2}{OPTIONAL}}{%
+        \cellcolor{OptBadgeBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{OptBadgeText}{#2}}}}%
+      }{%
+        \cellcolor{LightBlueBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{NavyBluePrimary}{#2}}}}%
+      } \\
+    \end{tabularx}%
+  }%
+  \egroup
+  \nopagebreak\vspace{2pt}%
+}
+
+% Caixas de Alerta e Destaque
+\newcommand{\warningbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=WarnBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{WarnBorder},
+    borderline west={1pt}{0pt}{WarnBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{WarnBorder}{\textbf{\faExclamationTriangle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\infobox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=InfoBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{InfoBorder},
+    borderline west={1pt}{0pt}{InfoBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{InfoBorder}{\textbf{\faInfoCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\cautionbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=YellowBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{YellowBorder},
+    borderline west={1pt}{0pt}{YellowBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{YellowBorder}{\textbf{\faExclamationCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Nota de Rodapé / Atribuição
+\newcommand{\footerdisclaimer}[1]{%
+  \vspace{6pt}%
+  \noindent\begin{tcolorbox}[enhanced,colback=FootBg,colframe=TableBorder,boxrule=0pt,
+    borderline north={0.5pt}{0pt}{TableBorder},arc=0mm,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{8}{10}\selectfont\textcolor{MutedText}{#1}}
+  \end{tcolorbox}%
+}
+\newcommand{\footerbox}[1]{\footerdisclaimer{#1}}
+
+\begin{document}
+\color{DarkText}
+\setlength{\tabcolsep}{5.4pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\color{DarkText}
+
+\herobanner{MODEL CARD}{AI Model Documentation $\cdot$ FIAR / CIIA UFMG}{Model name:}{CardioRisk-XGBoost: Multimodal Predictive Model for Major Cardiovascular Events in ICU}
+\sectionbanner{SECTION 0}{MODEL SUMMARY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Model Name & CardioRisk-XGBoost: Multimodal Predictive Model for Major Cardiovascular Events in ICU \\ \hline
+Version & 2.4.1 \\ \hline
+Type / Architecture & Gradient Boosted Decision Trees (XGBoost v2.0.3) with Isotonic Calibration and Scikit-Learn Preprocessing Pipeline \\ \hline
+Main Goal & Binary risk stratification for occurrence of Major Adverse Cardiac Events (MACE) within a prospective 30-day window following intensive care unit admission \\ \hline
+Developer(s) & Dr. Beatriz Helena Silveira (NIAR / UFMG), Dr. Carlos Eduardo Guimarães (HC-UFMG / EBSERH) and MLOps Engineering Team FIAR \\ \hline
+Release Date & 10/2026 \\ \hline
+Training Date & 09/2026 \\ \hline
+License & Apache License 2.0 with Health-Sector Responsible AI Addendum (FIAR-Responsible-Health-v1.0) \\ \hline
+Link / Repository & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost?ref=v2.4.1&commit=8f4a9b2c\#technical-documentation} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 1}{INTENDED USE AND CONTEXT}
+\subsectionbanner{1.1  Description and Motivation}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Model Description & CardioRisk-XGBoost is a supervised machine learning model developed to predict the risk of severe cardiovascular adverse events (acute myocardial infarction, cardiogenic shock, or cardiovascular mortality within 30 days).\par\vspace{2pt}The model processes 54 biomedical variables integrating continuous physiological vitals (systolic/diastolic BP, HR, O2 saturation), serial laboratory parameters (high-sensitivity troponin I, B-type natriuretic peptide - BNP, serum creatinine, arterial lactate), and pre-existing comorbidities coded via ICD-10.\par\vspace{2pt}It employs gradient boosted decision trees regularized with L1/L2 penalties to prevent overfitting in rare clinical subcohorts. \\ \hline
+Motivation & Cardiogenic shock and acute infarction in Brazilian public intensive care units exhibit mortality rates exceeding 35\% within the first 7 days of admission.\newline Early identification of patients showing subtle signs of hemodynamic decompensation enables targeted therapeutic interventions (early inotropic support and rapid revascularization pathway), significantly reducing time-to-treatment and in-hospital mortality as demonstrated in observational studies.\newline Developed under Goal 1 of Project FIAR (Responsible AI Artifacts) at the Center for Applied Artificial Intelligence in Health (CIIA Saúde / UFMG). \\ \hline
+CIIA Project & Goal 1 of Project FIAR (Responsible Artificial Intelligence Tools) $\cdot$ Center for Applied Artificial Intelligence in Health (CIIA Saúde / UFMG) \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.2  Users and Use cases}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Expected Users & • On-duty intensivists and cardiologists in adult tertiary ICUs;\newline • Multidisciplinary rapid response teams (RRT);\newline • Hospital bed managers and clinical quality audit teams. \\ \hline
+Groups Impacted by the Model & Adult patients (age $\ge$ 18 years) admitted to Intensive Care Units with suspected or confirmed acute coronary syndrome or acutely decompensated heart failure. \\ \hline
+Intended Use Cases & • Automated risk triage upon ICU admission within the initial 6 hours following baseline laboratory panels;\newline • Continuous monitoring of hemodynamic instability risk upon every update of arterial blood gas and cardiac necrosis biomarkers;\newline • Priority routing for supplementary diagnostic imaging (transthoracic echocardiogram and urgent coronary angiography). \\ \hline
+Unintended Use Cases & • MUST NOT be used as an autonomous diagnostic decision tool without evaluation by a licensed physician;\newline • NOT validated for pediatric cohorts (age \textless{} 18 years) or confirmed pregnancy (gestational status);\newline • NOT suitable for pre-hospital environments (ambulances / basic triage) lacking high-sensitivity troponin assays;\newline • Strictly prohibited for use in health insurance underwriting or denial of clinical care. \\ \hline
+Implementation Conditions & Approved hospital production environment; seamless integration via HL7 FHIR / OpenEHR message broker; redundant network infrastructure with inference latency \textless{} 100 ms; immutable audit logging for all inference transactions. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\warningbox{AI Models applied to direct clinical decisions can be classified as medical devices by ANVISA (RDC 657/2022)}{Verify the need for a registration before implementing the model in a care environment.}
+\sectionbanner{SECTION 2}{TRAINING AND EVALUATION DATA}
+\subsectionbanner{2.1  Training Data}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Used Dataset(s) & SUS-MG Integrated Cardiology Cohort v2.1 (hospitals from FHEMIG public network, HC-UFMG and Risoleta Tolentino Neves Hospital) \\ \hline
+Data size & 84,520 unique patients (67,616 for training [80\%] and 16,904 for stratified internal validation [20\%]) \\ \hline
+Time Window & January 01, 2020 to December 31, 2024 \\ \hline
+Pre-processing & • Iterative imputation via MICE (Multivariate Imputation by Chained Equations) for laboratory features with missingness \textless{} 15\%;\newline • Winsorization at 1st and 99th percentiles to dampen sensor measurement artifacts in blood pressure and heart rate;\newline • One-Hot Encoding for high-risk comorbidities and ordinal encoding for SOFA organ failure scores;\newline • Robust median and interquartile range (IQR) normalization for continuous biomarkers. \\ \hline
+Data Privacy and Protection & De-identification under LGPD (Brazilian General Data Protection Law 13,709/2018): direct identifiers removed; salted cryptographic hashing (SHA-256) for medical records; 3-digit postal code truncation; Laplacian noise perturbation on birthdates (\textless{} 30-day error bound). \\ \hline
+Training Data Limitations & • Predominance of tertiary and quaternary reference centers from Minas Gerais (under-representation of rural basic care services);\newline • 2020-2021 timeframe influenced by COVID-19 pandemic hospitalization surges;\newline • Echocardiographic Doppler reports were not structured electronically in earlier historic cohorts (2020-2021). \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{2.2  Evaluation Data}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Used Dataset(s) & Independent Multicenter Blind Test Cohort (Clinics Hospital of Ribeirão Preto - USP and Sarah Network) \\ \hline
+Data Size & 14,280 prospectively evaluated patients \\ \hline
+Representativeness & Balanced sample across biological sex (48.4\% female, 51.6\% male) and racial background (54.2\% Black/Brown [Pardos], 43.1\% White, 2.7\% other), covering public and non-profit institutions. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 3}{TRAINING AND ARCHITECTURE}
+\subsectionbanner{3.1  Technical Specifications}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Framework / Libraries & XGBoost 2.0.3, Python 3.11.8, Scikit-Learn 1.5.0, SHAP 0.45.0, PyTorch 2.3.1 (CUDA 12.1), Polars 0.20.18 \\ \hline
+Main Hyperparameters & learning\textunderscore\allowbreak rate=0.015, n\textunderscore\allowbreak estimators=650, max\textunderscore\allowbreak depth=6, min\textunderscore\allowbreak child\textunderscore\allowbreak weight=4, subsample=0.82, colsample\textunderscore\allowbreak bytree=0.78, gamma=0.15, reg\textunderscore\allowbreak alpha=0.05, reg\textunderscore\allowbreak lambda=1.20, scale\textunderscore\allowbreak pos\textunderscore\allowbreak weight=3.85 \\ \hline
+Training Hardware & SD-UFMG Supercomputing Cluster: 4x NVIDIA HGX A100 (80GB SXM4 HBM2e), 512 GB RAM ECC DDR4, 2x AMD EPYC 7742 (128 threads vCPU), SSD NVMe PCIe 4.0 3.84 TB \\ \hline
+Training Environment & Linux Ubuntu Server 22.04 LTS Kernel 5.15 with Docker/Kubernetes orchestration in isolated private air-gapped network \\ \hline
+Training Time & 3 hours, 42 minutes, and 18 seconds (including Optuna Bayesian hyperparameter search over 120 iterations) \\ \hline
+Validation strategy & Stratified cross-validation with k=10 folds repeated with 5 distinct random seeds (Nested Stratified K-Fold) \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.2  Influencing Factors in Performance}{OBLIGATORY}
+\noindent{\small\itshape\textcolor{MutedText}{External factors to the model that may affect its performance in production:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Group Factors & Stratified evaluation across age groups (\textless{}40, 40-59, 60-74, $\ge$75 years), biological sex, type 2 diabetes presence, and baseline glomerular filtration rate. \\ \hline
+Instrumental Factors & Calibration and tolerance of troponin assays across different diagnostic manufacturers (Roche Elecsys vs. Abbott ARCHITECT); variations in HL7/JSON formatting. \\ \hline
+Environment Factors & Winter seasonality with respiratory infection peaks and cardiovascular ICU bed overload; documented regional thermal swings. \\ \hline
+Expected Data Drift & Temporal drift induced by introduction of novel drug protocols (SGLT2 inhibitors) and seasonal infectious waves altering baseline biomarker distributions. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 4}{PERFORMANCE EVALUATION}
+\subsectionbanner{4.1  Used Metrics}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Primary Metrics & AUROC (Area Under ROC Curve), AUPRC (Area Under Precision-Recall Curve), Sensitivity at 90\% Specificity, Weighted F1-Score \\ \hline
+Secondary Metrics & Brier Score (Calibrated), ECE (Expected Calibration Error), Batch Inference Latency, Decision Curve Analysis (DCA) Net Benefit \\ \hline
+Decision threshold & Operational decision threshold set at p = 0.384, calibrated via Clinical Decision Curve to maximize sensitivity in critical events (tolerating FP \textless{} 15\%) \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.2  General Results}{OBLIGATORY}
+\noindent{\small\itshape\textcolor{MutedText}{Fill this table with the results from evaluation:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.24\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Result}} & \textcolor{white}{\textbf{Confidence Interval (95\%)}} \\ \hline
+AUROC (ROC Curve) & Global discriminative ability between patients with positive vs. negative MACE outcome & 0.924 & [0.912 – 0.936] \\ \hline
+AUPRC (Precision-Recall) & Average precision under severe class imbalance in intensive care setting & 0.857 & [0.839 – 0.874] \\ \hline
+Sensitivity (Recall) & Proportion of cardiovascular events truly identified by the algorithm at optimal threshold & 0.918 (91.8\%) & [0.901 – 0.932] \\ \hline
+Specificity @ 90\% Sensitivity & Ability to correctly rule out patients without adverse outcome under high clinical sensitivity & 0.842 (84.2\%) & [0.825 – 0.858] \\ \hline
+Calibrated Brier Score & Probabilistic accuracy of model predictions (closer to 0.0 indicates superior calibration) & 0.068 & [0.062 – 0.075] \\ \hline
+ECE (Expected Calibration Error) & Weighted average difference between predicted risk probabilities and observed empirical frequencies & 0.021 & [0.016 – 0.028] \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.3  Performance by Group}{OBLIGATORY}
+\warningbox{CRITICAL FIELD for Responsible AI}{evaluate the model separately for relevant populations. Priority groups in health care: age group $\cdot$ sex $\cdot$ race/color $\cdot$ region (city, states) $\cdot$ type of coverage (SUS / health insurance) $\cdot$ hospital size.}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Group}} & \textcolor{white}{\textbf{Category}} & \textcolor{white}{\textbf{Primary Metric}} & \textcolor{white}{\textbf{Result}} & \textcolor{white}{\textbf{$\Delta$ vs. General}} \\ \hline
+Age Group & 18 to 59 years (Young Adults) & AUROC: 0.931 & 0.931 & +0.007 (Superior) \\ \hline
+Age Group & $\ge$ 60 years (Elderly and Very Elderly) & AUROC: 0.919 & 0.919 & -0.005 (Equivalent) \\ \hline
+Biological Sex & Female vs. Male & AUROC: 0.923 vs. 0.925 & 0.923 / 0.925 & $\Delta$ = 0.002 (Strict Parity) \\ \hline
+Coverage Type & Public SUS vs. Private/Insurance & AUROC: 0.921 vs. 0.927 & 0.921 / 0.927 & $\Delta$ = 0.006 (Within 1\% margin) \\ \hline
+Comorbidity & Diabetic vs. Non-Diabetic & AUROC: 0.915 vs. 0.928 & 0.915 / 0.928 & $\Delta$ = 0.013 (Stable Calibration) \\ \hline
+SUS Macroregion & Metropolitan vs. Rural MG & AUROC: 0.926 vs. 0.918 & 0.926 / 0.918 & $\Delta$ = 0.008 (No regional bias) \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.4  Error analysis}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+False Positive & Patients with transient troponin elevation due to acute kidney injury without primary myocardial necrosis (estimated FP rate: 8.2\% under threshold 0.384). \\ \hline
+False Negative & Extremely rare instances of fulminant cardiogenic shock in young post-myocarditis patients with atypical symptoms and absent cardiovascular history (FN rate \textless{} 2.1\%). \\ \hline
+Observed Error Patterns & Slight tendency to overestimate risk in polytrauma patients presenting severe rhabdomyolysis (elevation of serum CK and troponin unrelated to acute coronary syndrome). \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 5}{EQUITY AND ETHICAL CONSIDERATIONS}
+\subsectionbanner{5.1  Ethical Impact}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Expected Positive Impacts & • Up to 42 minutes reduction in time-to-request for emergency cardiac catheterization;\newline • Optimized allocation of clinical staffing and coronary ICU beds;\newline • Estimated reduction of 14\% to 18\% in 30-day in-hospital mortality due to undetected cardiogenic shock. \\ \hline
+Expected Negative Impacts & • Potential risk of 'alarm fatigue' among nursing staff if threshold is configured with excessive sensitivity;\newline • Risk of cognitive confirmation bias by junior clinicians if algorithmic recommendation is not critically challenged against in-person physical exam. \\ \hline
+Populations in risk & Indigenous and riverine populations subject to inter-hospital transport delays, whose admission blood gas profiles exhibit advanced respiratory acidosis. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.2  Bias and Equity Evaluation}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Evaluated Sensitive Features & Biological sex, Self-declared race/color, Decenal age group, Municipality of residence, and CadÚnico socioeconomic vulnerability index. \\ \hline
+Used Equity Metrics & Equalized Odds Ratio (EOR $\ge$ 0.92), False Negative Rate Parity (FNR Ratio $\le$ 1.05), and Brier Score Disparity Coefficient. \\ \hline
+Equity Evaluation Results & Null hypothesis test for racial error parity (Black/Brown vs. White) demonstrated p = 0.428 (absence of statistically significant bias at 95\% confidence level). \\ \hline
+Adopted Mitigations & Inverse probability weighting by demographic subgroup vulnerable during training (Sample Weighting Rebalancing); periodic health equity board audit. \\ \hline
+Known Residual Biases & Lower sample density in hospitals from Jequitinhonha and Mucuri valleys, resulting in slightly wider confidence intervals for residents of those macroregions. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.3  Regulatory Compliance}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Risk Classification CFM N° 2454 & Medium-High Risk (Class IIb / Clinical Decision Support under CFM Resolution No. 2,454/2026) \\ \hline
+Ethical Report / CAAE & Certificate of Presentation of Ethical Appreciation (CAAE): 58492023.4.0000.5149 $\cdot$ Approved by CEP/CONEP on 03/15/2024 \\ \hline
+Data Protection Impact Assessment (DPIA) & Data Protection Impact Assessment (DPIA-FIAR-02/2026) audited by UFMG Institutional DPO and archived in restricted repository. \\ \hline
+Fundamental Rights Impact Assessment (FRIA) / (AIA) & Algorithmic Impact Assessment (AIA) conducted in strict compliance with CFM Resolution No. 2,454 and ANPD ethical guidelines. \\ \hline
+EU AI Act Compliance & Classified as High-Risk AI System (EU AI Act 2024/1689 - Annex III, Category 5.a); complete auditable technical documentation available. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 6}{EXPLAINABILITY AND INTERPRETABILITY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Type of Explainability & Global Explainability (overall feature importance) and Local Patient Explainability (additive Shapley values) \\ \hline
+Methods and Techniques & TreeSHAP (Lundberg et al., Nature MI 2020) with exact decomposition of marginal effects, coupled with waterfall and Force Plots for each individual prediction. \\ \hline
+User Presentation & Responsive web dashboard integrated into electronic health record: displays risk score (0 to 100\%), population percentile, and top 5 clinical variables driving or mitigating risk. \\ \hline
+Audit Link & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost/-/blob/main/docs/auditoria_shap_v2.4.md} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 7}{IMPLEMENTAÇÃO AND OPERATION}
+\infobox{NEW SECTION — missing from original template (Mitchell et al., 2018).}{Essential for projects coming out of research into production or clinical pilot.}
+\subsectionbanner{7.1  Technical Requirements}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Execution Environment & Python 3.11+ in OCI Docker container with asynchronous microservices architecture (FastAPI, Gunicorn, Uvicorn, Triton Inference Server) \\ \hline
+Dependencies & requirements.txt with cryptographic SHA-256 hashes pinned (Poetry lockfile audited against CVE databases) \\ \hline
+Minimum Hardware Requirements & Production: 4x CPU cores x86\textunderscore\allowbreak 64 @ 2.5GHz, 8 GB RAM, 20 GB SSD storage; optional GPU acceleration (\textless{} 25 ms inference latency) \\ \hline
+Inference Time & 18.4 milliseconds per patient (99th percentile: 34.2 ms under simultaneous concurrent load of 50 requests) \\ \hline
+Expected Integration & RESTful JSON API compliant with HL7 FHIR R4 standard (Resources: Patient, Observation, RiskAssessment); Kafka message streaming for telemetry. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{7.2  Monitoring e Maintenance}{OBLIGATORY}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Performance Monitoring & Centralized inference logging in Prometheus / Grafana tracking daily positive prediction rates and weekly comparisons with real clinical outcomes from SAME. \\ \hline
+Data Drift Detection & Automatic execution of two-sample Kolmogorov-Smirnov test on 14-day sliding windows and PSI (Population Stability Index) calculation; alert triggered if PSI \textgreater{} 0.15. \\ \hline
+Retraining Conditions & • Statistically significant drop in AUROC \textgreater{} 0.04 over two consecutive weeks;\newline • Structural change in clinical ICU treatment protocol;\newline • Maximum chronological interval of 6 months even without observed degradation. \\ \hline
+Technical Manager & Prof. Dr. Lucas Martins Rocha (Responsible AI Engineer / NIAR UFMG) — Email: lucas.rocha@ciia.ufmg.br / CRM-MG Co-responsible: 45.892 \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 8}{LIMITATIONS, WARNINGS AND RECOMMENDATIONS}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Known Abilities & • Excellent discrimination for acute coronary events;\newline • Proven robustness against sparse missing data (up to 20\% missing lab input maintains AUROC \textgreater{} 0.89);\newline • Rigorous probabilistic calibration with Brier Score \textless{} 0.07 across full severity spectrum. \\ \hline
+Known Limitations & • Modest accuracy drop in septic shock patients with concomitant systemic inflammation;\newline • Does not process raw real-time ECG image tracings (requires structured numerical values);\newline • Validation restricted to adults hospitalized in medium and high complexity centers. \\ \hline
+Critical Warnings & WARNING: This software artifact acts exclusively as a triage and clinical decision support tool. Under no circumstances should it replace the sovereign judgment of the attending physician or delay cardiopulmonary resuscitation procedures. \\ \hline
+Use Recommendations & Recommended that any intermediate-risk prediction (between 30\% and 50\%) be immediately corroborated with serial myocardial enzyme assays and bedside clinical examination. \\ \hline
+Future Work (optional) & Multimodal integration in version 3.0 with direct ingestion of raw 12-lead digital ECG waveforms and natural language processing (NLP) on nursing progress notes. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SECTION 9}{VERSIONING AND CARD HISTORY}
+\infobox{NEW SECTION — reference to the current of MLOps.}{Essential for traceability: relate each version of the model with its data and code.}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Version & 2.4.1 \\ \hline
+Update Description & Version 2.4.1: Enhanced isotonic calibration for diabetic subgroup and inclusion of racial parity metrics under CFM Resolution No. 2,454/2026. \\ \hline
+Last Modified & 06/10/2026 \\ \hline
+Source Code & Git Tag: v2.4.1 (commit sha256: 8f4a9b2c3d1e0f7a6b5c4d3e2f1a0b9c8d7e6f5a) \\ \hline
+Change History & • v2.4.1 (10/2026): Updated isotonic calibration, racial equity audit, and operational threshold refinement.\newline • v2.3.0 (06/2026): Migration to XGBoost 2.0 and native HL7 FHIR R4 endpoint integration.\newline • v2.0.0 (01/2026): First prospective multicenter clinical validation.\newline • v1.0.0 (10/2025): Initial academic proof-of-concept release. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\footerdisclaimer{Adapted from Mitchell et al. (2018) "Model Cards for Model Reporting" $\cdot$ ACM FAccT 2019 $\cdot$ Incorporates practices from Hugging Face Model Card Guidebook, NVIDIA Model Card++, EU AI Act (2024) and CFM Nº 2454.}
+\end{document}

@@ -1,0 +1,404 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,
+  left=1.27cm,
+  right=1.27cm,
+  top=1.85cm,
+  bottom=1.27cm,
+  headheight=21pt,
+  headsep=0.25cm,
+  footskip=0.6cm
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage{needspace}
+\usepackage{ifthen}
+\usepackage{xurl}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ==============================================================================
+% Paleta de Cores Institucional - FIAR / CIIA UFMG
+% ==============================================================================
+\definecolor{NavyBluePrimary}{HTML}{1B3A6B}
+\definecolor{AccentBlue}{HTML}{2D6DB5}
+\definecolor{LightBlueBg}{HTML}{D6E4F4}
+\definecolor{LightBlueText}{HTML}{B0C8E8}
+\definecolor{TableBorder}{HTML}{B0BEC5}
+\definecolor{DarkText}{HTML}{1A1A2E}
+\definecolor{MutedText}{HTML}{5A6070}
+\definecolor{WarnBg}{HTML}{FDECEA}
+\definecolor{WarnBorder}{HTML}{8B1A1A}
+\definecolor{InfoBg}{HTML}{E8F5E9}
+\definecolor{InfoBorder}{HTML}{1B6B3A}
+\definecolor{YellowBg}{HTML}{FFF9C4}
+\definecolor{YellowBorder}{HTML}{7A6000}
+\definecolor{OptBadgeBg}{HTML}{FFF9C4}
+\definecolor{OptBadgeText}{HTML}{7A6000}
+\definecolor{BadgeBg}{HTML}{D6E4F4}
+\definecolor{FootBg}{HTML}{F5F7FA}
+
+% ==============================================================================
+% Cabeçalho e Rodapé com Linha Divisória
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textbf{\textcolor{NavyBluePrimary}{MODEL CARD}}\;\;\textcolor{MutedText}{\textbar{}\;\;FIAR $\cdot$ CIIA UFMG}}
+\fancyhead[R]{\fontsize{9}{11}\selectfont\textcolor{MutedText}{Versão: \var{versao}\;\;{\small\textbar}\;\;Pág.\ \thepage}}
+\renewcommand{\headrulewidth}{0.75pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBluePrimary}\leaders\hrule height 0.75pt\hfill}}
+
+% Macro para variáveis de preenchimento
+\providecommand{\var}[1]{\textcolor{NavyBluePrimary}{\textsf{\{\{#1\}\}}}}
+
+% ==============================================================================
+% Componentes Visuais do Documento
+% ==============================================================================
+
+% Hero Banner
+\newcommand{\herobanner}[4]{%
+  \vspace*{-2pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=14pt,bottom=14pt,left=14pt,right=14pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{26}{30}\selectfont\bfseries\textcolor{white}{#1}}\par\vspace{4pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{12}{15}\selectfont\textcolor{LightBlueText}{#2}}\par\vspace{10pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{10}{13}\selectfont\textcolor{LightBlueText}{#3}}\par\vspace{2pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{18}{22}\selectfont\itshape\textcolor{white}{\begingroup\color{white}#4\endgroup}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Faixa de Seção Principal
+\newcommand{\sectionbanner}[2]{%
+  \needspace{3.5cm}%
+  \vspace{5pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{8.5}{11}\selectfont\bfseries\textcolor{LightBlueText}{#1}}\par\vspace{1pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{13}{16}\selectfont\bfseries\textcolor{white}{#2}}
+  \end{tcolorbox}%
+  \nopagebreak\vspace{2pt}%
+}
+
+% Faixa de Subseção com Badge de Obrigatoriedade (Tabela plana 2 células idêntica ao DOCX)
+\newcommand{\subsectionbanner}[2]{%
+  \needspace{2.5cm}%
+  \vspace{4pt}%
+  \bgroup
+  \setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.0}%
+  \ifthenelse{\equal{#2}{}}{%
+    \noindent\begin{tabularx}{\textwidth}{@{}X@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} \\
+    \end{tabularx}%
+  }{%
+    \noindent\begin{tabularx}{\textwidth}{@{}p{0.847\textwidth}@{}p{0.153\textwidth}@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{0.847\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} &
+      \ifthenelse{\equal{#2}{OPCIONAL} \OR \equal{#2}{OPTIONAL}}{%
+        \cellcolor{OptBadgeBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{OptBadgeText}{#2}}}}%
+      }{%
+        \cellcolor{LightBlueBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{NavyBluePrimary}{#2}}}}%
+      } \\
+    \end{tabularx}%
+  }%
+  \egroup
+  \nopagebreak\vspace{2pt}%
+}
+
+% Caixas de Alerta e Destaque
+\newcommand{\warningbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=WarnBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{WarnBorder},
+    borderline west={1pt}{0pt}{WarnBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{WarnBorder}{\textbf{\faExclamationTriangle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\infobox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=InfoBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{InfoBorder},
+    borderline west={1pt}{0pt}{InfoBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{InfoBorder}{\textbf{\faInfoCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\cautionbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=YellowBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{YellowBorder},
+    borderline west={1pt}{0pt}{YellowBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{YellowBorder}{\textbf{\faExclamationCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Nota de Rodapé / Atribuição
+\newcommand{\footerdisclaimer}[1]{%
+  \vspace{6pt}%
+  \noindent\begin{tcolorbox}[enhanced,colback=FootBg,colframe=TableBorder,boxrule=0pt,
+    borderline north={0.5pt}{0pt}{TableBorder},arc=0mm,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{8}{10}\selectfont\textcolor{MutedText}{#1}}
+  \end{tcolorbox}%
+}
+\newcommand{\footerbox}[1]{\footerdisclaimer{#1}}
+
+\begin{document}
+\color{DarkText}
+\setlength{\tabcolsep}{5.4pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\color{DarkText}
+
+\herobanner{MODEL CARD}{Documentação de Modelo de IA $\cdot$ FIAR / CIIA UFMG}{Nome do Modelo:}{\var{nome\_modelo}}
+\sectionbanner{SEÇÃO 0}{IDENTIFICAÇÃO DO MODELO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Nome do modelo & \var{nome\_modelo} \\ \hline
+Versão & \var{versao} \\ \hline
+Tipo / Arquitetura & \var{tipo\_arquitetura} \\ \hline
+Tarefa principal & \var{tarefa\_principal} \\ \hline
+Desenvolvedor(es) & \var{desenvolvedores} \\ \hline
+Data de lançamento & \var{data\_lancamento} \\ \hline
+Data de treinamento & \var{data\_treinamento} \\ \hline
+Licença & \var{licenca} \\ \hline
+Link / Repositório & \var{repositorio\_url} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 1}{CONTEXTO E USO PRETENDIDO}
+\subsectionbanner{1.1  Descrição e Motivação}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Descrição do modelo & \var{descricao\_modelo} \\ \hline
+Motivação & \var{motivacao} \\ \hline
+Projeto CIIA & \var{projeto\_ciia} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.2  Usuários e Casos de Uso}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Usuários esperados & \var{usuarios\_esperados} \\ \hline
+Grupos Impactados pelo Modelo & \var{grupos\_impactados} \\ \hline
+Casos de uso adequados & \var{casos\_uso\_adequados} \\ \hline
+Casos de uso INADEQUADOS & \var{casos\_uso\_inadequados} \\ \hline
+Condições de implantação & \var{condicoes\_implantacao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\warningbox{Modelos de IA aplicados a decisões clínicas diretas podem ser classificados como dispositivos médicos pela ANVISA (RDC 657/2022)}{Verifique a necessidade de registro antes de implantar em ambiente assistencial.}
+\sectionbanner{SEÇÃO 2}{DADOS DE TREINAMENTO E AVALIAÇÃO}
+\subsectionbanner{2.1  Dados de Treinamento}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Dataset(s) utilizados & \var{datasets\_treino} \\ \hline
+Tamanho do conjunto & \var{tamanho\_treino} \\ \hline
+Período dos dados & \var{periodo\_dados\_treino} \\ \hline
+Pré-processamento & \var{pre\_processamento} \\ \hline
+Privacidade e Proteção de Dados & \var{privacidade\_protecao\_dados} \\ \hline
+Limitações dos dados de treino & \var{limitacoes\_dados\_treino} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{2.2  Dados de Avaliação}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Dataset(s) de avaliação & \var{datasets\_avaliacao} \\ \hline
+Tamanho do conjunto & \var{tamanho\_avaliacao} \\ \hline
+Representatividade & \var{representatividade} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 3}{ARQUITETURA E TREINAMENTO}
+\subsectionbanner{3.1  Especificações Técnicas}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Framework / biblioteca & \var{framework\_biblioteca} \\ \hline
+Hiperparâmetros principais & \var{hiperparametros\_principais} \\ \hline
+Hardware de treinamento & \var{hardware\_treinamento} \\ \hline
+Ambiente de Treinamento & \var{ambiente\_treinamento} \\ \hline
+Tempo de treinamento & \var{tempo\_treinamento} \\ \hline
+Estratégia de validação & \var{estrategia\_validacao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.2  Fatores de Influência no Desempenho}{OBRIGATÓRIO}
+\noindent{\small\itshape\textcolor{MutedText}{Fatores externos ao modelo que podem afetar seu desempenho em produção:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Fatores de grupo & \var{fatores\_grupo} \\ \hline
+Fatores instrumentais & \var{fatores\_instrumentais} \\ \hline
+Fatores ambientais & \var{fatores\_ambientais} \\ \hline
+Data drift esperado & \var{data\_drift\_esperado} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 4}{AVALIAÇÃO DE DESEMPENHO}
+\subsectionbanner{4.1  Métricas Utilizadas}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Métricas primárias & \var{metricas\_primarias} \\ \hline
+Métricas secundárias & \var{metricas\_secundarias} \\ \hline
+Limiar de decisão & \var{limiar\_decisao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.2  Resultados Gerais}{OBRIGATÓRIO}
+\noindent{\small\itshape\textcolor{MutedText}{Preencha a tabela com os resultados no conjunto de avaliação:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.24\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Métrica}} & \textcolor{white}{\textbf{Descrição}} & \textcolor{white}{\textbf{Resultado}} & \textcolor{white}{\textbf{Intervalo de Confiança (95\%)}} \\ \hline
+\var{tabela\_resultados\_gerais}
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.3  Desempenho por Subgrupo}{OBRIGATÓRIO}
+\warningbox{CAMPO CRÍTICO para IA Responsável}{avalie o modelo separadamente para grupos populacionais relevantes. Subgrupos prioritários em saúde: faixa etária $\cdot$ sexo $\cdot$ raça/cor $\cdot$ região geográfica $\cdot$ tipo de cobertura (SUS / convênio) $\cdot$ porte do hospital.}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.18\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Subgrupo}} & \textcolor{white}{\textbf{Categoria}} & \textcolor{white}{\textbf{Métrica Principal}} & \textcolor{white}{\textbf{Resultado}} & \textcolor{white}{\textbf{$\Delta$ vs. Geral}} \\ \hline
+\var{tabela\_desempenho\_subgrupos}
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.4  Análise de Erros}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Falsos positivos & \var{falsos\_positivos} \\ \hline
+Falsos negativos & \var{falsos\_negativos} \\ \hline
+Padrões de erro observados & \var{padroes\_erro} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 5}{CONSIDERAÇÕES ÉTICAS E DE EQUIDADE}
+\subsectionbanner{5.1  Impactos Éticos}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Impactos positivos esperados & \var{impactos\_positivos} \\ \hline
+Impactos negativos potenciais & \var{impactos\_negativos} \\ \hline
+Populações em risco & \var{populacoes\_risco} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.2  Avaliação de Viés e Equidade}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Atributos sensíveis analisados & \var{atributos\_sensiveis\_analisados} \\ \hline
+Métricas de equidade utilizadas & \var{metricas\_equidade} \\ \hline
+Resultados da análise de equidade & \var{resultados\_equidade} \\ \hline
+Mitigações adotadas & \var{mitigacoes\_adotadas} \\ \hline
+Vieses residuais conhecidos & \var{vieses\_residuais} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.3  Conformidade Regulatória}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Classificação de risco CFM Nº 2454 & \var{classificacao\_risco\_cfm} \\ \hline
+Parecer ético / CAAE & \var{parecer\_etico\_caae} \\ \hline
+Avaliação de Impacto à Proteção de Dados (DPIA) & \var{dpia} \\ \hline
+Avaliação de Impacto Algorítmico (AIA) & \var{aia} \\ \hline
+Conformidade EU AI Act & \var{conformidade\_ai\_act} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 7}{EXPLICABILIDADE E INTERPRETABILIDADE}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Tipo de Explicabilidade & \var{tipo\_explicabilidade} \\ \hline
+Método e Técnicas & \var{metodo\_tecnicas\_explicabilidade} \\ \hline
+Apresentação ao Usuário & \var{apresentacao\_usuario} \\ \hline
+Link para Auditoria & \var{link\_auditoria\_explicabilidade} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 8}{IMPLANTAÇÃO E OPERAÇÃO}
+\infobox{SEÇÃO NOVA — ausente no template original (Mitchell et al., 2018).}{Essencial para projetos que saem de pesquisa para produção ou piloto clínico.}
+\subsectionbanner{8.1  Requisitos Técnicos}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Ambiente de execução & \var{ambiente\_execucao} \\ \hline
+Dependências & \var{dependencias} \\ \hline
+Requisitos mínimos de hardware & \var{requisitos\_hardware} \\ \hline
+Tempo de inferência & \var{tempo\_inferencia} \\ \hline
+Integração esperada & \var{integracao\_esperada} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{8.2  Monitoramento e Manutenção}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Monitoramento de desempenho & \var{monitoramento\_desempenho} \\ \hline
+Detecção de data drift & \var{deteccao\_data\_drift} \\ \hline
+Critério de retreinamento & \var{criterio\_retreinamento} \\ \hline
+Responsável técnico & \var{responsavel\_tecnico} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 9}{LIMITAÇÕES, AVISOS E RECOMENDAÇÕES}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Capacidades conhecidas & \var{capacidades\_conhecidas} \\ \hline
+Limitações conhecidas & \var{limitacoes\_conhecidas} \\ \hline
+Avisos críticos & \var{avisos\_criticos} \\ \hline
+Recomendações de uso & \var{recomendacoes\_uso} \\ \hline
+Trabalhos futuros (opcional) & \var{trabalhos\_futuros} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 10}{VERSIONAMENTO E HISTÓRICO DO CARD}
+\infobox{SEÇÃO NOVA — referência às melhores práticas atuais de MLOps.}{Essencial para rastreabilidade: relaciona cada versão do modelo aos dados e código que a geraram.}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Versão & \var{versao\_card} \\ \hline
+Descrição da atualização & \var{descricao\_atualizacao} \\ \hline
+Data de modificação & \var{data\_modificacao} \\ \hline
+Código-fonte & \var{codigo\_fonte} \\ \hline
+Histórico de modificações & \var{historico\_modificacoes} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\footerdisclaimer{Adaptado de Mitchell et al. (2018) "Model Cards for Model Reporting" $\cdot$ ACM FAccT 2019 $\cdot$ Incorpora práticas de Hugging Face Model Card Guidebook, NVIDIA Model Card++, EU AI Act (2024) e CFM Nº 2454.}
+\end{document}

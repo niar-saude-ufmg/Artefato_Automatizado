@@ -1,0 +1,412 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,
+  left=1.27cm,
+  right=1.27cm,
+  top=1.85cm,
+  bottom=1.27cm,
+  headheight=21pt,
+  headsep=0.25cm,
+  footskip=0.6cm
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage{needspace}
+\usepackage{ifthen}
+\usepackage{xurl}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ==============================================================================
+% Paleta de Cores Institucional - FIAR / CIIA UFMG
+% ==============================================================================
+\definecolor{NavyBluePrimary}{HTML}{1B3A6B}
+\definecolor{AccentBlue}{HTML}{2D6DB5}
+\definecolor{LightBlueBg}{HTML}{D6E4F4}
+\definecolor{LightBlueText}{HTML}{B0C8E8}
+\definecolor{TableBorder}{HTML}{B0BEC5}
+\definecolor{DarkText}{HTML}{1A1A2E}
+\definecolor{MutedText}{HTML}{5A6070}
+\definecolor{WarnBg}{HTML}{FDECEA}
+\definecolor{WarnBorder}{HTML}{8B1A1A}
+\definecolor{InfoBg}{HTML}{E8F5E9}
+\definecolor{InfoBorder}{HTML}{1B6B3A}
+\definecolor{YellowBg}{HTML}{FFF9C4}
+\definecolor{YellowBorder}{HTML}{7A6000}
+\definecolor{OptBadgeBg}{HTML}{FFF9C4}
+\definecolor{OptBadgeText}{HTML}{7A6000}
+\definecolor{BadgeBg}{HTML}{D6E4F4}
+\definecolor{FootBg}{HTML}{F5F7FA}
+
+% ==============================================================================
+% Cabeçalho e Rodapé com Linha Divisória
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textbf{\textcolor{NavyBluePrimary}{DATA CARD}}\;\;\textcolor{MutedText}{\textbar{}\;\;FIAR $\cdot$ CIIA UFMG}}
+\fancyhead[R]{\fontsize{9}{11}\selectfont\textcolor{MutedText}{Versão: \var{versao}\;\;{\small\textbar}\;\;Pág.\ \thepage}}
+\renewcommand{\headrulewidth}{0.75pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBluePrimary}\leaders\hrule height 0.75pt\hfill}}
+
+% Macro para variáveis de preenchimento
+\providecommand{\var}[1]{\textcolor{NavyBluePrimary}{\textsf{\{\{#1\}\}}}}
+
+% ==============================================================================
+% Componentes Visuais do Documento
+% ==============================================================================
+
+% Hero Banner
+\newcommand{\herobanner}[4]{%
+  \vspace*{-2pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=14pt,bottom=14pt,left=14pt,right=14pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{26}{30}\selectfont\bfseries\textcolor{white}{#1}}\par\vspace{4pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{12}{15}\selectfont\textcolor{LightBlueText}{#2}}\par\vspace{10pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{10}{13}\selectfont\textcolor{LightBlueText}{#3}}\par\vspace{2pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{18}{22}\selectfont\itshape\textcolor{white}{\begingroup\color{white}#4\endgroup}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Faixa de Seção Principal
+\newcommand{\sectionbanner}[2]{%
+  \needspace{3.5cm}%
+  \vspace{5pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{8.5}{11}\selectfont\bfseries\textcolor{LightBlueText}{#1}}\par\vspace{1pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{13}{16}\selectfont\bfseries\textcolor{white}{#2}}
+  \end{tcolorbox}%
+  \nopagebreak\vspace{2pt}%
+}
+
+% Faixa de Subseção com Badge de Obrigatoriedade (Tabela plana 2 células idêntica ao DOCX)
+\newcommand{\subsectionbanner}[2]{%
+  \needspace{2.5cm}%
+  \vspace{4pt}%
+  \bgroup
+  \setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.0}%
+  \ifthenelse{\equal{#2}{}}{%
+    \noindent\begin{tabularx}{\textwidth}{@{}X@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} \\
+    \end{tabularx}%
+  }{%
+    \noindent\begin{tabularx}{\textwidth}{@{}p{0.847\textwidth}@{}p{0.153\textwidth}@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{0.847\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} &
+      \ifthenelse{\equal{#2}{OPCIONAL} \OR \equal{#2}{OPTIONAL}}{%
+        \cellcolor{OptBadgeBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{OptBadgeText}{#2}}}}%
+      }{%
+        \cellcolor{LightBlueBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{NavyBluePrimary}{#2}}}}%
+      } \\
+    \end{tabularx}%
+  }%
+  \egroup
+  \nopagebreak\vspace{2pt}%
+}
+
+% Caixas de Alerta e Destaque
+\newcommand{\warningbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=WarnBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{WarnBorder},
+    borderline west={1pt}{0pt}{WarnBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{WarnBorder}{\textbf{\faExclamationTriangle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\infobox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=InfoBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{InfoBorder},
+    borderline west={1pt}{0pt}{InfoBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{InfoBorder}{\textbf{\faInfoCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\cautionbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=YellowBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{YellowBorder},
+    borderline west={1pt}{0pt}{YellowBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{YellowBorder}{\textbf{\faExclamationCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Nota de Rodapé / Atribuição
+\newcommand{\footerdisclaimer}[1]{%
+  \vspace{6pt}%
+  \noindent\begin{tcolorbox}[enhanced,colback=FootBg,colframe=TableBorder,boxrule=0pt,
+    borderline north={0.5pt}{0pt}{TableBorder},arc=0mm,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{8}{10}\selectfont\textcolor{MutedText}{#1}}
+  \end{tcolorbox}%
+}
+\newcommand{\footerbox}[1]{\footerdisclaimer{#1}}
+
+\begin{document}
+\color{DarkText}
+\setlength{\tabcolsep}{5.4pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\color{DarkText}
+
+\herobanner{DATA CARD}{Documentação de Dataset $\cdot$ FIAR / CIIA UFMG}{Nome do Dataset:}{\var{nome\_dataset}}
+\sectionbanner{SEÇÃO 0}{IDENTIFICAÇÃO DO DATASET}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Nome & \var{nome\_dataset} \\ \hline
+Descrição & \var{descricao} \\ \hline
+Link / Repositório & \var{repositorio\_url} \\ \hline
+Disponibilidade & \var{disponibilidade} \\ \hline
+Autores do Data Card & \var{autores\_card} \\ \hline
+Data de criação & \var{data\_criacao} \\ \hline
+Versão atual & \var{versao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 1}{AUTORIA E RESPONSABILIDADE}
+\subsectionbanner{1.1  Proprietários do Dataset}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Equipe / Laboratório & \var{equipe\_laboratorio} \\ \hline
+Contato da equipe & \var{contato\_equipe} \\ \hline
+Autores individuais & \var{autores\_individuais} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.2  Publicadores}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Organização & \var{publicador\_organizacao} \\ \hline
+Tipo & \var{publicador\_tipo} \\ \hline
+Contato & \var{publicador\_contato} \\ \hline
+Website & \var{publicador\_website} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.3  Financiadores}{OPCIONAL}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Instituição(ões) & \var{financiador\_instituicoes} \\ \hline
+Programa / Edital & \var{financiador\_edital} \\ \hline
+Resumo do financiamento & \var{financiador\_resumo} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 2}{VISÃO GERAL DO DATASET}
+\subsectionbanner{2.1  Características Gerais}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Tipo de dado & \var{tipo\_dado} \\ \hline
+Formato dos arquivos & \var{formato\_arquivos} \\ \hline
+Tamanho total & \var{tamanho\_total} \\ \hline
+Nº de instâncias & \var{num\_instancias} \\ \hline
+Nº de campos/colunas & \var{num\_campos} \\ \hline
+Período coberto & \var{periodo\_coberto} \\ \hline
+Abrangência geográfica & \var{abrangencia\_geografica} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{2.2  Descrição do Conteúdo}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Descrição de uma Instância & \var{descricao\_instancia} \\ \hline
+Descrição dos Atributos & \var{descricao\_atributos} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 3}{SENSIBILIDADE E PRIVACIDADE}
+\warningbox{DADOS DE SAÚDE SÃO DADOS SENSÍVEIS (LGPD ART. 11)}{Dados relativos à saúde são classificados como dados pessoais sensíveis nos termos do Art. 11 da Lei Geral de Proteção de Dados (LGPD). Preencha esta seção com atenção redobrada às salvaguardas éticas e legais.}
+\subsectionbanner{3.1  Classificação dos Dados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Origem dos dados & \var{origem\_dados} \\ \hline
+Contém dados pessoais? & \var{contem\_dados\_pessoais} \\ \hline
+Tipos de S/PII presentes & \var{tipos\_spii} \\ \hline
+Dados de crianças (<18)? & \var{dados\_criancas} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.2  Campos com Dados Sensíveis}{OBRIGATÓRIO}
+\noindent{\small\itshape\textcolor{MutedText}{Liste abaixo todos os campos que contêm dados pessoais ou sensíveis:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.22\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.26\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Tipo de dado sensível}} & \textcolor{white}{\textbf{Coletado intencionalmente?}} & \textcolor{white}{\textbf{Medida de proteção aplicada}} \\ \hline
+\var{tabela\_campos\_sensiveis}
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.3  Base Legal e Conformidade}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Base legal (LGPD) & \var{base\_legal} \\ \hline
+Parecer / CAAE & \var{parecer\_caae} \\ \hline
+TCLE / Dispensa & \var{tcle\_dispensa} \\ \hline
+Acordo de compartilhamento & \var{acordo\_compartilhamento} \\ \hline
+Medidas de segurança & \var{medidas\_seguranca} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.4  Riscos e Mitigações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Tipo(s) de risco & \var{tipos\_risco} \\ \hline
+Descrição dos riscos & \var{descricao\_riscos} \\ \hline
+Links de documentação & \var{links\_documentacao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 4}{PROVENIÊNCIA E PROCESSAMENTO}
+\subsectionbanner{4.1  Fontes Originais}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Fonte(s) & \var{fontes\_originais} \\ \hline
+Método de coleta & \var{metodo\_coleta} \\ \hline
+Cadência de coleta & \var{cadencia\_coleta} \\ \hline
+Linha do tempo & \var{linha\_tempo\_coleta} \\ \hline
+Essa fonte é sensível? & \var{fonte\_sensivel} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.2  Critérios de Inclusão e Exclusão}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Critérios de inclusão & \var{criterios\_inclusao} \\ \hline
+Critérios de exclusão & \var{criterios\_exclusao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.3  Processamento dos Dados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Resumo do processamento & \var{resumo\_processamento} \\ \hline
+Ferramentas usadas & \var{ferramentas\_usadas} \\ \hline
+Integração de fontes & \var{integracao\_fontes} \\ \hline
+Documento descritivo & \var{documento\_descritivo} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 5}{MOTIVAÇÕES E INTENÇÕES DE USO}
+\subsectionbanner{5.1  Motivações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Por que este dataset foi criado? & \var{motivo\_criacao} \\ \hline
+Domínio de aplicação & \var{dominio\_aplicacao} \\ \hline
+Objetivo do projeto FIAR & \var{objetivo\_fiar} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.2  Usos Pretendidos e Restrições}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Casos de uso ADEQUADOS & \var{usos\_adequados} \\ \hline
+Casos de uso INADEQUADOS & \var{usos\_inadequados} \\ \hline
+Condições de uso & \var{condicoes\_uso} \\ \hline
+Diretrizes de citação & \var{diretrizes\_citacao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 6}{ATRIBUTOS HUMANOS E SENSÍVEIS}
+\subsectionbanner{6.1  Atributos Representados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Atributos presentes & \var{atributos\_presentes} \\ \hline
+Justificativa de inclusão & \var{justificativa\_atributos} \\ \hline
+Método de coleta & \var{metodo\_coleta\_atributos} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{6.2  Riscos de Viés e Mitigações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Riscos de viés identificados & \var{riscos\_vies} \\ \hline
+Correlações conhecidas & \var{correlacoes\_conhecidas} \\ \hline
+Mitigações adotadas & \var{mitigacoes\_vies} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 7}{MANUTENÇÃO E VERSÃO}
+\subsectionbanner{7.1  Status e Versão Atual}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Status de manutenção & \var{status\_manutencao} \\ \hline
+Versão atual & \var{versao\_atual} \\ \hline
+Data de lançamento & \var{data\_lancamento} \\ \hline
+Última atualização & \var{ultima\_atualizacao} \\ \hline
+Plano de manutenção & \var{plano\_manutencao} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{7.2  Próxima Atualização Planejada}{OPCIONAL}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Próxima versão & \var{proxima\_versao} \\ \hline
+Data prevista & \var{proxima\_data} \\ \hline
+Mudanças esperadas & \var{mudancas\_esperadas} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 8}{GLOSSÁRIO E TERMOS DE ARTE}
+\noindent{\small\itshape\textcolor{MutedText}{Defina siglas, termos técnicos e conceitos utilizados ao longo do Data Card. Use definições padrão sempre que possível.}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.24\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.26\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Termo / Sigla}} & \textcolor{white}{\textbf{Definição}} & \textcolor{white}{\textbf{Fonte / Referência}} \\ \hline
+\var{tabela\_glossario}
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 9}{REFLEXÕES SOBRE OS DADOS}
+\noindent{\small\itshape\textcolor{MutedText}{Use este espaço para registrar observações que não se encaixam nas seções anteriores: limitações conhecidas, decisões éticas controversas, ou qualquer informação relevante para usuários futuros do dataset.}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Observação 1 & \var{reflexao\_1} \\ \hline
+Observação 2 & \var{reflexao\_2} \\ \hline
+Observação 3 & \var{reflexao\_3} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\footerdisclaimer{Adaptado do Data Cards Playbook (Google Research, Pushkarna et al., 2022) $\cdot$ CC BY-SA 4.0 $\cdot$ pair-code.github.io/datacardsplaybook}
+\end{document}

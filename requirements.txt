@@ -1,14 +1,16 @@
-# Dependências Python para preenchimento de templates DOCX
-docxtpl>=0.20.0
-python-docx>=1.1.0
+# Dependências Python para processamento de templates e dados
 Jinja2>=3.1.0
 
+# Dependências para ingestão e conversão de templates .docx legados para LaTeX
+python-docx>=1.1.0
+docxtpl>=0.20.0
+
 # ==============================================================================
-# Dependência de Sistema Operacional (obrigatória para compilação em PDF):
+# Dependência de Sistema Operacional (obrigatória para compilação LaTeX em PDF):
 #
-# O LibreOffice (executável 'libreoffice' ou 'soffice') é necessário no sistema:
-#   - Arch Linux:    sudo pacman -S libreoffice-fresh   # ou libreoffice-still
-#   - Ubuntu/Debian: sudo apt install libreoffice
-#   - Fedora/RHEL:   sudo dnf install libreoffice
-#   - macOS:         brew install --cask libreoffice
+# O compilador 'pdflatex' (TeX Live) é o motor principal do sistema:
+#   - Arch Linux:    sudo pacman -S texlive-basic texlive-latexextra texlive-fontsrecommended
+#   - Ubuntu/Debian: sudo apt install texlive-latex-base texlive-latex-extra texlive-fonts-recommended
+#   - Fedora/RHEL:   sudo dnf install texlive-scheme-medium
+#   - macOS:         brew install --cask mactex-no-gui
 # ==============================================================================

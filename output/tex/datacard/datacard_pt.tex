@@ -1,0 +1,421 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[a4paper,
+  left=1.27cm,
+  right=1.27cm,
+  top=1.85cm,
+  bottom=1.27cm,
+  headheight=21pt,
+  headsep=0.25cm,
+  footskip=0.6cm
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage{needspace}
+\usepackage{ifthen}
+\usepackage{xurl}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+% ==============================================================================
+% Paleta de Cores Institucional - FIAR / CIIA UFMG
+% ==============================================================================
+\definecolor{NavyBluePrimary}{HTML}{1B3A6B}
+\definecolor{AccentBlue}{HTML}{2D6DB5}
+\definecolor{LightBlueBg}{HTML}{D6E4F4}
+\definecolor{LightBlueText}{HTML}{B0C8E8}
+\definecolor{TableBorder}{HTML}{B0BEC5}
+\definecolor{DarkText}{HTML}{1A1A2E}
+\definecolor{MutedText}{HTML}{5A6070}
+\definecolor{WarnBg}{HTML}{FDECEA}
+\definecolor{WarnBorder}{HTML}{8B1A1A}
+\definecolor{InfoBg}{HTML}{E8F5E9}
+\definecolor{InfoBorder}{HTML}{1B6B3A}
+\definecolor{YellowBg}{HTML}{FFF9C4}
+\definecolor{YellowBorder}{HTML}{7A6000}
+\definecolor{OptBadgeBg}{HTML}{FFF9C4}
+\definecolor{OptBadgeText}{HTML}{7A6000}
+\definecolor{BadgeBg}{HTML}{D6E4F4}
+\definecolor{FootBg}{HTML}{F5F7FA}
+
+% ==============================================================================
+% Cabeçalho e Rodapé com Linha Divisória
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{10}{12}\selectfont\textbf{\textcolor{NavyBluePrimary}{DATA CARD}}\;\;\textcolor{MutedText}{\textbar{}\;\;FIAR $\cdot$ CIIA UFMG}}
+\fancyhead[R]{\fontsize{9}{11}\selectfont\textcolor{MutedText}{Versão: 1.3.0\;\;{\small\textbar}\;\;Pág.\ \thepage}}
+\renewcommand{\headrulewidth}{0.75pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyBluePrimary}\leaders\hrule height 0.75pt\hfill}}
+
+% Macro para variáveis de preenchimento
+\providecommand{\var}[1]{\textcolor{NavyBluePrimary}{\textsf{\{\{#1\}\}}}}
+
+% ==============================================================================
+% Componentes Visuais do Documento
+% ==============================================================================
+
+% Hero Banner
+\newcommand{\herobanner}[4]{%
+  \vspace*{-2pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=14pt,bottom=14pt,left=14pt,right=14pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{26}{30}\selectfont\bfseries\textcolor{white}{#1}}\par\vspace{4pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{12}{15}\selectfont\textcolor{LightBlueText}{#2}}\par\vspace{10pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{10}{13}\selectfont\textcolor{LightBlueText}{#3}}\par\vspace{2pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{18}{22}\selectfont\itshape\textcolor{white}{\begingroup\color{white}#4\endgroup}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Faixa de Seção Principal
+\newcommand{\sectionbanner}[2]{%
+  \needspace{3.5cm}%
+  \vspace{5pt}%
+  \begin{tcolorbox}[enhanced,colback=NavyBluePrimary,colframe=NavyBluePrimary,arc=0mm,boxrule=0pt,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{8.5}{11}\selectfont\bfseries\textcolor{LightBlueText}{#1}}\par\vspace{1pt}
+    {\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\fontsize{13}{16}\selectfont\bfseries\textcolor{white}{#2}}
+  \end{tcolorbox}%
+  \nopagebreak\vspace{2pt}%
+}
+
+% Faixa de Subseção com Badge de Obrigatoriedade (Tabela plana 2 células idêntica ao DOCX)
+\newcommand{\subsectionbanner}[2]{%
+  \needspace{2.5cm}%
+  \vspace{4pt}%
+  \bgroup
+  \setlength{\tabcolsep}{0pt}%
+  \renewcommand{\arraystretch}{1.0}%
+  \ifthenelse{\equal{#2}{}}{%
+    \noindent\begin{tabularx}{\textwidth}{@{}X@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} \\
+    \end{tabularx}%
+  }{%
+    \noindent\begin{tabularx}{\textwidth}{@{}p{0.847\textwidth}@{}p{0.153\textwidth}@{}}
+      \cellcolor{AccentBlue}\parbox[c][19pt][c]{0.847\textwidth}{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\hspace{8pt}{\fontsize{11}{13}\selectfont\textbf{\textcolor{white}{#1}}}} &
+      \ifthenelse{\equal{#2}{OPCIONAL} \OR \equal{#2}{OPTIONAL}}{%
+        \cellcolor{OptBadgeBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{OptBadgeText}{#2}}}}%
+      }{%
+        \cellcolor{LightBlueBg}\parbox[c][19pt][c]{0.153\textwidth}{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000{\fontsize{8}{10}\selectfont\textbf{\textcolor{NavyBluePrimary}{#2}}}}%
+      } \\
+    \end{tabularx}%
+  }%
+  \egroup
+  \nopagebreak\vspace{2pt}%
+}
+
+% Caixas de Alerta e Destaque
+\newcommand{\warningbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=WarnBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{WarnBorder},
+    borderline west={1pt}{0pt}{WarnBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{WarnBorder}{\textbf{\faExclamationTriangle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\infobox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=InfoBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{InfoBorder},
+    borderline west={1pt}{0pt}{InfoBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{InfoBorder}{\textbf{\faInfoCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+\newcommand{\cautionbox}[2]{%
+  \vspace{3pt}%
+  \begin{tcolorbox}[enhanced,colback=YellowBg,boxrule=0pt,arc=0mm,
+    borderline north={1pt}{0pt}{YellowBorder},
+    borderline west={1pt}{0pt}{YellowBorder},
+    borderline south={0.5pt}{0pt}{TableBorder},
+    borderline east={0.5pt}{0pt}{TableBorder},
+    top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{9.5}{12}\selectfont\textcolor{YellowBorder}{\textbf{\faExclamationCircle \quad #1}}\par\vspace{2pt}\textcolor{DarkText}{#2}}
+  \end{tcolorbox}%
+  \vspace{3pt}%
+}
+
+% Nota de Rodapé / Atribuição
+\newcommand{\footerdisclaimer}[1]{%
+  \vspace{6pt}%
+  \noindent\begin{tcolorbox}[enhanced,colback=FootBg,colframe=TableBorder,boxrule=0pt,
+    borderline north={0.5pt}{0pt}{TableBorder},arc=0mm,top=5pt,bottom=5pt,left=8pt,right=8pt]
+    {\fontsize{8}{10}\selectfont\textcolor{MutedText}{#1}}
+  \end{tcolorbox}%
+}
+\newcommand{\footerbox}[1]{\footerdisclaimer{#1}}
+
+\begin{document}
+\color{DarkText}
+\setlength{\tabcolsep}{5.4pt}
+\setlength{\arrayrulewidth}{0.5pt}
+\color{DarkText}
+
+\herobanner{DATA CARD}{Documentação de Dataset $\cdot$ FIAR / CIIA UFMG}{Nome do Dataset:}{Coorte Integrada SUS-MG de Pacientes Críticos Cardiovasculares (CIS-Cardio-MG)}
+\sectionbanner{SEÇÃO 0}{IDENTIFICAÇÃO DO DATASET}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Nome & Coorte Integrada SUS-MG de Pacientes Críticos Cardiovasculares (CIS-Cardio-MG) \\ \hline
+Descrição & Dataset clínico multicêntrico longitudinal de alta complexidade contendo dados fisiológicos, laboratoriais, terapêuticos e demográficos de pacientes adultos internados em Unidades de Terapia Intensiva (UTI) cardiológicas e gerais de hospitais públicos do Estado de Minas Gerais (Rede FHEMIG, HC-UFMG/EBSERH e Hospital Risoleta Tolentino Neves).\par\vspace{2pt}O conjunto consolida trajetórias assistenciais de 5 anos (2020 a 2024), com monitorização contínua de sinais vitais, biomarcadores séricos de lesão miocárdica (troponina I ultrassensível, peptídeo natriurético tipo B - BNP), gasometrias seriadas, intervenções hemodinâmicas e desfechos clínicos padronizados até 30 dias após a alta hospitalar. \\ \hline
+Link / Repositório & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cis-cardio-mg-dataset?ref=v1.3.0\#documentacao-tecnica} \\ \hline
+Disponibilidade & Acesso Controlado (Mediante Acordo de Compartilhamento de Dados - DPA e Aprovação CEP/CONEP) \\ \hline
+Autores do Data Card & • Dra. Beatriz Helena Silveira (Curadora-Chefe / HC-UFMG / EBSERH)\newline • Dr. Carlos Eduardo Guimarães (Engenharia de Dados e MLOps / NIAR UFMG)\newline • Prof. Dr. Lucas Martins Rocha (Líder de Governança e IA Responsável / CIIA UFMG)\newline • Equipe de Governança e Ética em IA — CIIA Saúde / UFMG \\ \hline
+Data de criação & 10/2026 \\ \hline
+Versão atual & 1.3.0 \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 1}{AUTORIA E RESPONSABILIDADE}
+\subsectionbanner{1.1  Proprietários do Dataset}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Equipe / Laboratório & Núcleo de Inteligência Artificial em Saúde (NIAR) / Centro de Inteligência Artificial Aplicada (CIIA Saúde $\cdot$ UFMG) \\ \hline
+Contato da equipe & governanca.dados@ciia.ufmg.br | niar-cardio@medicina.ufmg.br \\ \hline
+Autores individuais & • Dra. Beatriz Helena Silveira, Médica Cardiologista e Pesquisadora, HC-UFMG / EBSERH, 2026\newline • Dr. Carlos Eduardo Guimarães, Pesquisador em Ciência de Dados, NIAR / UFMG, 2026\newline • Me. Thiago Alcantara, Engenheiro de Dados e Interoperabilidade Hospitalar, Rede FHEMIG, 2026\newline • Dra. Mariana Souza Ramos, Especialista em Bioética Clínica e Regulação em Saúde, UFMG, 2026 \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.2  Publicadores}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Organização & Centro de Inteligência Artificial Aplicada em Saúde (CIIA Saúde) $\cdot$ Universidade Federal de Minas Gerais (UFMG) \\ \hline
+Tipo & Instituição Acadêmica Pública / Sistema Único de Saúde (SUS) \\ \hline
+Contato & Prof. Dr. Lucas Martins Rocha (Coordenador de Governança de Dados), lucas.rocha@ciia.ufmg.br \\ \hline
+Website & \url{https://ciia.ufmg.br/dados/cis-cardio-mg} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{1.3  Financiadores}{OPCIONAL}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Instituição(ões) & FAPEMIG (Fundação de Amparo à Pesquisa do Estado de Minas Gerais) e Ministério da Saúde (DECIT/SCTIE) \\ \hline
+Programa / Edital & Chamada Pública Integrada FAPEMIG/MS-DECIT Nº 08/2024 — Redes de Pesquisa e Inovação em IA para o SUS \\ \hline
+Resumo do financiamento & Apoio orçamentário integral para infraestrutura de computação de alto desempenho (HPC), armazenamento seguro em nuvem sob certificação ISO/IEC 27001, curadoria de dados clínicos e concessão de bolsas de pós-doutorado em IA Responsável (Processo FAPEMIG APQ-04182-24). \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 2}{VISÃO GERAL DO DATASET}
+\subsectionbanner{2.1  Características Gerais}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Tipo de dado & Multimodal Tabular, Séries Temporais Fisiológicas de UTI e Registros Eletrônicos Estruturados (HL7 FHIR R4 / OpenEHR / OMOP-CDM) \\ \hline
+Formato dos arquivos & Apache Parquet comprimido em Snappy, JSON-Schema para metadados e CSV criptografado (OpenPGP) \\ \hline
+Tamanho total & 48.6 GB (comprimido em Parquet; equivalente a \textasciitilde{}260 GB em formato tabular descompactado) \\ \hline
+Nº de instâncias & 84.520 pacientes únicos admitidos em leitos de terapia intensiva (totalizando 142.850 episódios de internação) \\ \hline
+Nº de campos/colunas & 128 colunas padronizadas sob terminologias internacionais SNOMED-CT, LOINC e CID-10 \\ \hline
+Período coberto & 01 de janeiro de 2020 a 31 de dezembro de 2024 (5 anos epidemiológicos contínuos) \\ \hline
+Abrangência geográfica & Estado de Minas Gerais, Brasil (macrorregiões Central, Triângulo Mineiro, Norte de Minas e Vale do Jequitinhonha) \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{2.2  Descrição do Conteúdo}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Descrição de uma Instância & Cada linha do arquivo principal de admissões representa uma internação única de paciente adulto em UTI cardiológica ou geral, indexada por um hash identificador irreversível (SHA-256 com sal). Para cada admissão, são disponibilizadas tabelas correlacionadas 1:N contendo: (a) série temporal de sinais vitais aferidos a cada 60 minutos nas primeiras 72 horas; (b) dosagens laboratoriais com carimbo de data/hora de coleta e liberação; (c) prescrições farmacológicas administradas; e (d) codificação diagnóstica primária e secundária na alta ou óbito. \\ \hline
+Descrição dos Atributos & O conjunto abrange quatro macrodimensões de variáveis:\newline • Demográficas e Antropométricas: faixa etária decenal, sexo biológico, macrorregião SUS de residência e índice de massa corporal (IMC);\newline • Sinais Vitais Contínuos: pressão arterial sistólica/diastólica/média invasiva e não-invasiva, frequência cardíaca, saturação periférica de O2 (SpO2) e temperatura axilar;\newline • Exames Laboratoriais: troponina I ultrassensível (ng/L), BNP (pg/mL), creatinina sérica (mg/dL), lactato arterial (mmol/L), gasometria arterial completa (pH, pO2, pCO2, HCO3, BE) e hemograma com plaquetas;\newline • Escore Clínico e Desfechos: escores SOFA diários, ocorrência de MACE em 30 dias, tempo de permanência em UTI e mortalidade hospitalar. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 3}{SENSIBILIDADE E PRIVACIDADE}
+\warningbox{DADOS DE SAÚDE SÃO DADOS SENSÍVEIS (LGPD ART. 11)}{Dados relativos à saúde são classificados como dados pessoais sensíveis nos termos do Art. 11 da Lei Geral de Proteção de Dados (LGPD). Preencha esta seção com atenção redobrada às salvaguardas éticas e legais.}
+\subsectionbanner{3.1  Classificação dos Dados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Origem dos dados & Registros Eletrônicos em Saúde (EHR) extraídos de sistemas de prontuário eletrônico hospitalar (MV Soul, AGHUse e sistemas legados de terapia intensiva) integrados através de conectores seguros da infraestrutura de interoperabilidade do CIIA Saúde UFMG. \\ \hline
+Contém dados pessoais? & Sim, a base original coletava dados pessoais e sensíveis, tendo sido integralmente submetida a processo rigoroso de desidentificação, pseudo-anonimização e agregação estatística em conformidade com o Art. 11 e Art. 13 da LGPD. \\ \hline
+Tipos de S/PII presentes & Dados pessoais sensíveis de saúde (condições patológicas prévias, laudos de biomarcadores cardíacos e histórico cirúrgico), raça/cor autodeclarada e recortes geográficos macrorregionais. \\ \hline
+Dados de crianças (<18)? & Não (critério de corte rigoroso com exclusão de pacientes menores de 18 anos completos na data da internação, conforme protocolo aprovado pelo CEP). \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.2  Campos com Dados Sensíveis}{OBRIGATÓRIO}
+\noindent{\small\itshape\textcolor{MutedText}{Liste abaixo todos os campos que contêm dados pessoais ou sensíveis:}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.22\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\centering\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.14\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.26\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Campo}} & \textcolor{white}{\textbf{Tipo de dado sensível}} & \textcolor{white}{\textbf{Coletado intencionalmente?}} & \textcolor{white}{\textbf{Medida de proteção aplicada}} \\ \hline
+id\textunderscore\allowbreak paciente\textunderscore\allowbreak anonimizado & Identificador Indireto & Sim & Hashing criptográfico SHA-256 irreversível com sal rotativo e eliminação das tabelas de correspondência original \\ \hline
+data\textunderscore\allowbreak admissao\textunderscore\allowbreak pert & Data de Atendimento / Temporal & Sim & Perturbação aleatória laplaciana uniforme (deslocamento controlado de +/- 15 dias preservando intervalos relativos) \\ \hline
+municipio\textunderscore\allowbreak residencia\textunderscore\allowbreak macro & Localização Geográfica & Sim & Generalização para Macrorregião de Saúde SUS (garantindo k-anonimato k $\ge$ 5 para todas as partições geográficas) \\ \hline
+raca\textunderscore\allowbreak cor\textunderscore\allowbreak autodeclarada & Dado Sensível (Art. 11 LGPD) & Sim & Codificação padronizada segundo categorias censitárias do IBGE, sem cruzamento com dados cadastrais externos \\ \hline
+faixa\textunderscore\allowbreak etaria\textunderscore\allowbreak decenal & Dado Demográfico & Sim & Agrupamento em faixas decenais (ex: 20-29, 30-39) para supressão da idade exata em anos \\ \hline
+diagnostico\textunderscore\allowbreak secundario\textunderscore\allowbreak cid & Dado de Saúde (Art. 11 LGPD) & Sim & Truncamento no terceiro dígito da CID-10, removendo subcategorias raras com frequência amostral inferior a 5 \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.3  Base Legal e Conformidade}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Base legal (LGPD) & Art. 7º, inciso IV e Art. 11, inciso II, alínea 'c' da Lei Federal 13.709/2018 (LGPD) — realização de estudos por órgão de pesquisa científica pública e tutela da saúde, com anonimização mandatória. \\ \hline
+Parecer / CAAE & CAAE: 58492023.4.0000.5149 $\cdot$ Parecer Consubstanciado do CEP/CONEP Nº 6.241.809 (Aprovado em 15/03/2024) \\ \hline
+TCLE / Dispensa & Dispensa de Termo de Consentimento Livre e Esclarecido (TCLE) formalmente aprovada pelo Comitê de Ética em Pesquisa, com base na Resolução CNS Nº 466/2012 e CNS Nº 510/2016, decorrente da inviabilidade operacional de contato com coorte retrospectiva massiva em cenário de emergência. \\ \hline
+Acordo de compartilhamento & Acordo de Compartilhamento e Tratamento de Dados Pessoais (Data Processing Agreement - DPA / ACT Nº 14/2024) formalizado entre UFMG, EBSERH e Fundação Hospitalar do Estado de Minas Gerais (FHEMIG). \\ \hline
+Medidas de segurança & Ambiente de armazenamento em cofre digital com criptografia em repouso AES-256 e trânsito com TLS 1.3; controle de acesso baseado em funções (RBAC); registro de acessos em trilha imutável de auditoria; proibição estrita de download em massa de dados brutos fora do ambiente computacional controlado do CIIA UFMG. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{3.4  Riscos e Mitigações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Tipo(s) de risco & Risco residual de tentativa de reidentificação por triangulação de dados externos e risco de viés de representatividade por disparidade regional de acesso a leitos de UTI no estado. \\ \hline
+Descrição dos riscos & • Risco de Reidentificação: Mitigado pela remoção total de nomes, CPFs, CNSs, números de prontuário, datas exatas e coordenadas geográficas, assegurando compliance estrito com os critérios da ANPD;\newline • Risco de Viés Amostral: Concentração de 62\% das instâncias em hospitais da Região Metropolitana de Belo Horizonte, o que pode refletir maior gravidade clínica e melhores recursos tecnológicos comparados a regiões do interior de MG;\newline • Risco de Alucinação / Interpretação Inadequada: Mitigado pela inclusão obrigatória de dicionário de dados formal e documentação das restrições de uso. \\ \hline
+Links de documentação & \url{https://ciia.ufmg.br/governanca/cis-cardio-mg/relatorio-impacto-privacidade-dpia-v1.pdf} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 4}{PROVENIÊNCIA E PROCESSAMENTO}
+\subsectionbanner{4.1  Fontes Originais}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Fonte(s) & Sistemas de Prontuário Eletrônico do Paciente (PEP) da Rede FHEMIG (Hospital João XXIII e Alberto Cavalcanti), Hospital das Clínicas da UFMG (EBSERH) e Hospital Risoleta Tolentino Neves (HRTN). \\ \hline
+Método de coleta & Extração automatizada via rotinas ETL programadas em Python e SQL diretamente de réplicas de leitura dos bancos hospitalares relacionais, seguida de pipeline de validação sintática e semântica com Great Expectations. \\ \hline
+Cadência de coleta & Coleta consolidada semestral em lotes retrospectivos fechados (batch), com congelamento rigoroso de versão (version tag imutável). \\ \hline
+Linha do tempo & • 01/2020 a 12/2021: Extração e curadoria dos dados retrospectivos da coorte inicial;\newline • 01/2022 a 12/2023: Expansão multicêntrica para novos hospitais da rede;\newline • 01/2024 a 12/2024: Consolidação dos dados de seguimento clínico de 30 dias;\newline • 01/2025 a 09/2026: Auditoria de qualidade, anonimização e cálculo de métricas de representatividade. \\ \hline
+Essa fonte é sensível? & Sim (prontuários hospitalares de pacientes em atendimento de urgência e emergência no SUS). \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.2  Critérios de Inclusão e Exclusão}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Critérios de inclusão & • Pacientes adultos com idade $\ge$ 18 anos na data da admissão na UTI;\newline • Internação com diagnóstico primário ou secundário cardiovascular confirmado (CID-10 I20 a I25, I50, I47 a I49, I26 ou I30);\newline • Tempo mínimo de permanência na UTI coronariana de pelo menos 24 horas;\newline • Pelo menos uma dosagem de biomarcador cardíaco (troponina I ou BNP) e uma gasometria arterial nas primeiras 12 horas. \\ \hline
+Critérios de exclusão & • Pacientes com idade \textless{} 18 anos na admissão;\newline • Admissões decorrentes de causas exclusivamente traumáticas, obstétricas ou neurocirúrgicas sem comprometimento miocárdico;\newline • Pacientes transferidos para outras instituições hospitalares em menos de 6 horas de internação com perda de seguimento;\newline • Registros com ausência superior a 40\% das variáveis fisiológicas primárias nas primeiras 24 horas de monitorização. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{4.3  Processamento dos Dados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Resumo do processamento & O pipeline de processamento foi executado em 5 etapas sequenciais:\newline 1. Ingestão e Desidentificação: Remoção de dados identificadores diretos e aplicação de hash criptográfico salgado nas chaves;\newline 2. Padronização Terminológica: Mapeamento de exames e medicamentos locais para ontologias padronizadas (LOINC, SNOMED-CT e RxNorm) dentro do modelo OMOP-CDM;\newline 3. Limpeza e Tratamento de Outliers: Filtragem de artefatos de medição através de winsorização bicaudal nos percentis 0.5\% e 99.5\% para variáveis hemodinâmicas contínuas;\newline 4. Imputação de Dados Faltantes: Imputação iterativa por equações encadeadas (MICE) para variáveis com taxa de perda inferior a 15\%;\newline 5. Verificação de Integridade e Congelamento: Auditoria de k-anonimato e exportação dos dados no formato Apache Parquet. \\ \hline
+Ferramentas usadas & Python 3.11 (Polars, DuckDB, Great Expectations, Scikit-Learn), dbt Core, PostgreSQL 16, Apache Airflow para orquestração de pipelines e Git-LFS para rastreamento de versões. \\ \hline
+Integração de fontes & Unificação multicêntrica determinística através de identificador único pseudo-anonimizado gerado a partir de hash HMAC-SHA-256 de campos cadastrais cruzados nos hospitais de origem, com validação de desduplicação temporal para pacientes reinternados em hospitais distintos da rede. \\ \hline
+Documento descritivo & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cis-cardio-mg-dataset/-/blob/main/docs/caderno_tecnico_processamento_v1.3.pdf} \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 5}{MOTIVAÇÕES E INTENÇÕES DE USO}
+\subsectionbanner{5.1  Motivações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Por que este dataset foi criado? & Disponibilizar à comunidade científica e ao ecossistema de saúde brasileiro um repositório padronizado, representativo e eticamente estruturado de dados de pacientes críticos do SUS, permitindo o desenvolvimento, a validação externa e a auditoria de modelos preditivos de Inteligência Artificial sem violação da privacidade dos pacientes. \\ \hline
+Domínio de aplicação & Cardiologia Crítica, Medicina Intensiva, Gestão de Leitos Hospitalares no SUS e Pesquisa em IA Responsável na Saúde Pública. \\ \hline
+Objetivo do projeto FIAR & Meta 1 do Projeto FIAR (Ferramentas de Inteligência Artificial Responsável): estabelecer padrões de referência técnica e regulatória para documentação automatizada (Data Cards e Model Cards) em consonância com a Resolução CFM Nº 2.454/2026 e a LGPD. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{5.2  Usos Pretendidos e Restrições}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Casos de uso ADEQUADOS & • Treinamento, calibração e teste de modelos de aprendizado de máquina para predição de risco de complicações cardiovasculares em UTI;\newline • Estudos epidemiológicos e farmacoeconômicos retrospectivos sobre o fluxo assistencial cardiovascular em Minas Gerais;\newline • Benchmark comparativo de algoritmos de desidentificação e mitigação de viés algorítmico em cenários reais de saúde pública brasileira;\newline • Auditoria de conformidade algorítmica e validação de robustez de sistemas de suporte à decisão clínica. \\ \hline
+Casos de uso INADEQUADOS & • Emprego dos dados para tentativa de identificação ou contato com os pacientes ou seus familiares;\newline • Utilização direta em sistemas comerciais proprietários fechados sem homologação acadêmica e ética prévia;\newline • Avaliação de desempenho individual de profissionais de saúde ou auditoria punitiva de unidades hospitalares específicas;\newline • Discriminação securitária, negação de cobertura de saúde ou tomada de decisões de elegibilidade assistencial baseada nos dados. \\ \hline
+Condições de uso & Disponibilização sob licença Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0), condicionada à assinatura de Termo de Compromisso de Sigilo e Confidencialidade (TCSC) e aprovação de plano de trabalho pelo Comitê Gestor de Dados do CIIA Saúde UFMG. \\ \hline
+Diretrizes de citação & SILVEIRA, B. H.; GUIMARÃES, C. E.; ROCHA, L. M. Coorte Integrada SUS-MG de Pacientes Críticos Cardiovasculares (CIS-Cardio-MG): Um Dataset Multicêntrico para IA Responsável. Belo Horizonte: Centro de Inteligência Artificial Aplicada (CIIA Saúde / UFMG), v. 1.3.0, 2026. DOI: 10.1145/3593013.3594000. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 6}{ATRIBUTOS HUMANOS E SENSÍVEIS}
+\subsectionbanner{6.1  Atributos Representados}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Atributos presentes & Faixa etária decenal, sexo biológico, macrorregião geográfica SUS de residência, tipo de leito hospitalar e raça/cor autodeclarada segundo a classificação do IBGE. \\ \hline
+Justificativa de inclusão & A preservação controlada destes atributos demográficos é indispensável para viabilizar auditorias de equidade (fairness), verificação de paridade de taxas de falsos positivos/negativos entre grupos populacionais e identificação de disparidades regionais históricas de acesso e desfecho no SUS. \\ \hline
+Método de coleta & Autodeclaração do paciente no momento do cadastro hospitalar (para raça/cor e município) e transcrição assistida por equipe multiprofissional no prontuário eletrônico no ato da admissão em terapia intensiva. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{6.2  Riscos de Viés e Mitigações}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Riscos de viés identificados & • Viés de Encaminhamento (Referral Bias): Hospitais participantes são centros de referência terciária e quaternária de alta complexidade, o que eleva a taxa basal de comorbidades graves e mortalidade frente à média geral do estado;\newline • Viés de Registro Tecnológico: Unidades com sistemas mais modernos possuem maior densidade de medições laboratoriais seriadas do que unidades com monitorização analógica parcial;\newline • Sub-representação Rural: Menor número relativo de pacientes provenientes de municípios de pequeno porte das regiões Norte e Noroeste de MG. \\ \hline
+Correlações conhecidas & • Correlação positiva forte entre idade avançada ($\ge$ 75 anos) e elevação concomitante de troponina e creatinina em admissões por síndrome coronariana aguda;\newline • Maior incidência de doença coronariana multiarterial em pacientes do sexo masculino na faixa de 50 a 65 anos;\newline • Correlação entre atraso de transferência inter-hospitalar e elevação inicial do escore de disfunção orgânica SOFA. \\ \hline
+Mitigações adotadas & • Ponderação amostral estatística inversa à frequência de seleção (Inverse Probability Weighting - IPW) disponibilizada como script complementar;\newline • Mapeamento explícito de taxas de valores ausentes estratificadas por hospital e macrorregião para orientar técnicas de imputação apropriadas;\newline • Exigência de avaliação de desempenho desagregada por subgrupos em quaisquer modelos derivados da base. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 7}{MANUTENÇÃO E VERSÃO}
+\subsectionbanner{7.1  Status e Versão Atual}{OBRIGATÓRIO}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Status de manutenção & Ativamente Mantido e Monitorado (Governança Contínua MLOps / DataOps) \\ \hline
+Versão atual & 1.3.0 \\ \hline
+Data de lançamento & 15/10/2026 \\ \hline
+Última atualização & 06/10/2026 \\ \hline
+Plano de manutenção & O dataset possui plano de governança ativo com auditorias semestrais de integridade e checagens automáticas via Great Expectations. Atualizações menores (correções de metadados e refinamento de rótulos) seguem versionamento semântico (SemVer) e são congeladas a cada 6 meses, com retenção imutável de todas as versões históricas em armazenamento frio. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\subsectionbanner{7.2  Próxima Atualização Planejada}{OPCIONAL}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Próxima versão & 1.4.0 \\ \hline
+Data prevista & 15/04/2027 \\ \hline
+Mudanças esperadas & • Incorporação de séries temporais digitalizadas brutas de eletrocardiogramas (ECG) de 12 derivações em formato padrão DICOM-ECG / XML;\newline • Expansão da cobertura geográfica com adição de leitos de UTI de 3 hospitais regionais do Triângulo Mineiro e Sul de Minas;\newline • Disponibilização de pipeline de interoperabilidade direta com modelos FHIR R4 via API REST segura. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 8}{GLOSSÁRIO E TERMOS DE ARTE}
+\noindent{\small\itshape\textcolor{MutedText}{Defina siglas, termos técnicos e conceitos utilizados ao longo do Data Card. Use definições padrão sempre que possível.}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.24\textwidth}|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}X|>{\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\arraybackslash}p{0.26\textwidth}|}
+\hline
+\rowcolor{NavyBluePrimary}
+\textcolor{white}{\textbf{Termo / Sigla}} & \textcolor{white}{\textbf{Definição}} & \textcolor{white}{\textbf{Fonte / Referência}} \\ \hline
+MACE (Major Adverse Cardiac Events) & Desfecho clínico composto utilizado em ensaios cardiovasculares que compreende óbito por causas cardiovasculares, infarto agudo do miocárdio não fatal e acidente vascular cerebral (AVC) isquêmico ou hemorrágico em até 30 dias. & American Heart Association / American College of Cardiology (AHA/ACC Task Force Guidelines, 2023) \\ \hline
+OMOP-CDM & Observational Medical Outcomes Partnership Common Data Model: padrão internacional aberto de modelagem que harmoniza dados de prontuários eletrônicos heterogêneos sob vocabulários médicos controlados e padronizados. & OHDSI Consortium (Observational Health Data Sciences and Informatics — ohdsi.org) \\ \hline
+S/PII (Sensitive / Personally Identifiable Information) & Informação pessoal e sensível relativa a pessoa natural identificada ou identificável, incluindo dados genéticos, biométricos e registros referentes à saúde e vida sexual nos termos da Lei Geral de Proteção de Dados. & Lei Federal Nº 13.709/2018 (Artigo 5º, incisos I e II e Artigo 11) \\ \hline
+AUROC & Área sob a Curva Característica de Operação do Receptor: métrica de avaliação de classificadores que quantifica a habilidade do modelo em discriminar entre pacientes com e sem o desfecho clínico adverso. & Fawcett, T. An introduction to ROC analysis. Pattern Recognition Letters, 2006. \\ \hline
+k-Anonimato & Propriedade de privacidade formal onde cada registro em um conjunto de dados é indistinguível de pelo menos k-1 outros registros em relação a seus quase-identificadores demográficos. & Sweeney, L. k-anonymity: A model for protecting privacy. IJUFKS, 2002. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\sectionbanner{SEÇÃO 9}{REFLEXÕES SOBRE OS DADOS}
+\noindent{\small\itshape\textcolor{MutedText}{Use este espaço para registrar observações que não se encaixam nas seções anteriores: limitações conhecidas, decisões éticas controversas, ou qualquer informação relevante para usuários futuros do dataset.}}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.22}
+\arrayrulecolor{TableBorder}
+\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
+\hline
+Observação 1 & A coexistência de prontuários híbridos (papel e eletrônico) em algumas unidades durante o período pandêmico inicial (2020-2021) gerou taxas superiores de dados ausentes em exames complementares secundários, sendo documentada de forma transparente para alertar pesquisadores quanto ao risco de viés de atrito. \\ \hline
+Observação 2 & A exclusão consciente de notas clínicas textuais em linguagem natural (relatórios médicos e de enfermagem desestruturados) foi adotada para garantir risco zero de vazamento acidental de quase-identificadores e dados de familiares mencionados em texto livre. \\ \hline
+Observação 3 & Modelos treinados nesta coorte devem ser submetidos obrigatoriamente a testes de estresse e recalibração externa caso aplicados em populações fora de Minas Gerais, considerando a variabilidade do perfil epidemiológico e da infraestrutura hospitalar entre os estados brasileiros. \\ \hline
+\end{tabularx}
+\vspace{3pt}
+\footerdisclaimer{Adaptado do Data Cards Playbook (Google Research, Pushkarna et al., 2022) $\cdot$ CC BY-SA 4.0 $\cdot$ pair-code.github.io/datacardsplaybook}
+\end{document}
