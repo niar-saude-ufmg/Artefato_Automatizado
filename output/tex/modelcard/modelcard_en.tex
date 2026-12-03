@@ -170,21 +170,21 @@
 \setlength{\arrayrulewidth}{0.5pt}
 \color{DarkText}
 
-\herobanner{MODEL CARD}{AI Model Documentation $\cdot$ FIAR / CIIA UFMG}{Model name:}{CardioRisk-XGBoost: Multimodal Predictive Model for Major Cardiovascular Events in ICU}
+\herobanner{MODEL CARD}{AI Model Documentation $\cdot$ FIAR / CIIA UFMG}{Model name:}{CardioRisk-XGBoost: Preditor Multimodal de Risco de Eventos Cardiovasculares Maiores em UTI}
 \sectionbanner{SECTION 0}{MODEL SUMMARY}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Model Name & CardioRisk-XGBoost: Multimodal Predictive Model for Major Cardiovascular Events in ICU \\ \hline
+Model Name & CardioRisk-XGBoost: Preditor Multimodal de Risco de Eventos Cardiovasculares Maiores em UTI \\ \hline
 Version & 2.4.1 \\ \hline
-Type / Architecture & Gradient Boosted Decision Trees (XGBoost v2.0.3) with Isotonic Calibration and Scikit-Learn Preprocessing Pipeline \\ \hline
-Main Goal & Binary risk stratification for occurrence of Major Adverse Cardiac Events (MACE) within a prospective 30-day window following intensive care unit admission \\ \hline
-Developer(s) & Dr. Beatriz Helena Silveira (NIAR / UFMG), Dr. Carlos Eduardo Guimarães (HC-UFMG / EBSERH) and MLOps Engineering Team FIAR \\ \hline
+Type / Architecture & Gradient Boosted Decision Trees (XGBoost v2.0.3) calibrado isotonicamente com pipeline Scikit-Learn \\ \hline
+Main Goal & Estratificação de risco binário para ocorrência de Eventos Cardiovasculares Maiores (MACE) em janela prospectiva de 30 dias após admissão em terapia intensiva \\ \hline
+Developer(s) & Dra. Beatriz Helena Silveira (NIAR / UFMG), Dr. Carlos Eduardo Guimarães (HC-UFMG / EBSERH) e Equipe de Engenharia MLOps FIAR \\ \hline
 Release Date & 10/2026 \\ \hline
 Training Date & 09/2026 \\ \hline
-License & Apache License 2.0 with Health-Sector Responsible AI Addendum (FIAR-Responsible-Health-v1.0) \\ \hline
-Link / Repository & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost?ref=v2.4.1&commit=8f4a9b2c\#technical-documentation} \\ \hline
+License & Apache License 2.0 com Cláusula Adicional de Uso Responsável em Saúde (FIAR-Responsible-Health-v1.0) \\ \hline
+Link / Repository & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost?ref=v2.4.1&commit=8f4a9b2c\#documentacao-tecnica} \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 1}{INTENDED USE AND CONTEXT}
@@ -193,9 +193,9 @@ Link / Repository & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Model Description & CardioRisk-XGBoost is a supervised machine learning model developed to predict the risk of severe cardiovascular adverse events (acute myocardial infarction, cardiogenic shock, or cardiovascular mortality within 30 days).\par\vspace{2pt}The model processes 54 biomedical variables integrating continuous physiological vitals (systolic/diastolic BP, HR, O2 saturation), serial laboratory parameters (high-sensitivity troponin I, B-type natriuretic peptide - BNP, serum creatinine, arterial lactate), and pre-existing comorbidities coded via ICD-10.\par\vspace{2pt}It employs gradient boosted decision trees regularized with L1/L2 penalties to prevent overfitting in rare clinical subcohorts. \\ \hline
-Motivation & Cardiogenic shock and acute infarction in Brazilian public intensive care units exhibit mortality rates exceeding 35\% within the first 7 days of admission.\newline Early identification of patients showing subtle signs of hemodynamic decompensation enables targeted therapeutic interventions (early inotropic support and rapid revascularization pathway), significantly reducing time-to-treatment and in-hospital mortality as demonstrated in observational studies.\newline Developed under Goal 1 of Project FIAR (Responsible AI Artifacts) at the Center for Applied Artificial Intelligence in Health (CIIA Saúde / UFMG). \\ \hline
-CIIA Project & Goal 1 of Project FIAR (Responsible Artificial Intelligence Tools) $\cdot$ Center for Applied Artificial Intelligence in Health (CIIA Saúde / UFMG) \\ \hline
+Model Description & O CardioRisk-XGBoost é um modelo de aprendizado de máquina supervisionado desenvolvido para prever o risco de eventos adversos cardiovasculares graves (infarto agudo do miocárdio, choque cardiogênico ou óbito cardiovascular em até 30 dias).\newline O modelo processa 54 variáveis biomédicas integrando dados fisiológicos vitais contínuos (PA sistólica/diastólica, FC, saturação O2), parâmetros laboratoriais séricos (troponina I ultrassensível, peptídeo natriurético tipo B - BNP, creatinina, lactato arterial) e comorbidades prévias codificadas via CID-10.\newline Utiliza árvores de decisão impulsionadas por gradiente com regularização L1/L2 para evitar sobreajuste em subcoortes clínicas raras. \\ \hline
+Motivation & A mortalidade por choque cardiogênico e infarto em UTIs gerais brasileiras atinge taxas superiores a 35\% nos primeiros 7 dias de internação.\newline A identificação precoce de pacientes com padrão subclínico de descompensação hemodinâmica permite intervenções terapêuticas antecipadas (como suporte inotrópico precoce e revascularização de emergência), reduzindo o tempo porta-balão e a letalidade hospitalar em até 18\% segundo ensaios prévios observacionais. \\ \hline
+CIIA Project & Meta 1 do Projeto FIAR (Ferramentas de Inteligência Artificial Responsável) $\cdot$ Centro de Inteligência Artificial Aplicada (CIIA Saúde / UFMG) \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{1.2  Users and Use cases}{OBLIGATORY}
@@ -203,11 +203,11 @@ CIIA Project & Goal 1 of Project FIAR (Responsible Artificial Intelligence Tools
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Expected Users & • On-duty intensivists and cardiologists in adult tertiary ICUs;\newline • Multidisciplinary rapid response teams (RRT);\newline • Hospital bed managers and clinical quality audit teams. \\ \hline
-Groups Impacted by the Model & Adult patients (age $\ge$ 18 years) admitted to Intensive Care Units with suspected or confirmed acute coronary syndrome or acutely decompensated heart failure. \\ \hline
-Intended Use Cases & • Automated risk triage upon ICU admission within the initial 6 hours following baseline laboratory panels;\newline • Continuous monitoring of hemodynamic instability risk upon every update of arterial blood gas and cardiac necrosis biomarkers;\newline • Priority routing for supplementary diagnostic imaging (transthoracic echocardiogram and urgent coronary angiography). \\ \hline
-Unintended Use Cases & • MUST NOT be used as an autonomous diagnostic decision tool without evaluation by a licensed physician;\newline • NOT validated for pediatric cohorts (age \textless{} 18 years) or confirmed pregnancy (gestational status);\newline • NOT suitable for pre-hospital environments (ambulances / basic triage) lacking high-sensitivity troponin assays;\newline • Strictly prohibited for use in health insurance underwriting or denial of clinical care. \\ \hline
-Implementation Conditions & Approved hospital production environment; seamless integration via HL7 FHIR / OpenEHR message broker; redundant network infrastructure with inference latency \textless{} 100 ms; immutable audit logging for all inference transactions. \\ \hline
+Expected Users & • Médicos intensivistas e cardiologistas de plantão em UTIs adultas;\newline • Equipes multidisciplinares de resposta rápida (ERR);\newline • Gestores clínicos de leitos críticos hospitalares para triagem e auditoria de qualidade assistencial. \\ \hline
+Groups Impacted by the Model & Pacientes adultos (idade $\ge$ 18 anos) admitidos em Unidades de Terapia Intensiva com suspeita ou diagnóstico confirmado de síndrome coronariana aguda ou insuficiência cardíaca congestiva descompensada. \\ \hline
+Intended Use Cases & • Triagem auxiliar automatizada na admissão na UTI nas primeiras 6 horas após a coleta laboratorial inicial;\newline • Monitoramento contínuo de tendência de risco hemodinâmico a cada atualização de gasometria arterial e marcadores de necrose miocárdica;\newline • Suporte à priorização de exames complementares de imagem de urgência (ecocardiograma transtorácico e cateterismo cardíaco). \\ \hline
+Unintended Use Cases & • NÃO deve ser utilizado como ferramenta de decisão diagnóstica autônoma sem validação por médico intensivista habilitado;\newline • NÃO validado para pacientes pediátricos (idade \textless{} 18 anos) ou gestantes (idade gestacional confirmada);\newline • NÃO aplicável em ambiente pré-hospitalar (SAMU) ou pronto-atendimento básico sem monitorização de troponina ultrassensível;\newline • Proibida a utilização para fins de restrição de cobertura securitária ou recusa de assistência médica. \\ \hline
+Implementation Conditions & Ambiente de produção hospitalar homologado; integração via barramento HL7 FHIR / OpenEHR; conexão com redundância e latência de rede inferior a 100 ms; auditoria de inferências em log imutável. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \warningbox{AI Models applied to direct clinical decisions can be classified as medical devices by ANVISA (RDC 657/2022)}{Verify the need for a registration before implementing the model in a care environment.}
@@ -217,12 +217,12 @@ Implementation Conditions & Approved hospital production environment; seamless i
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Used Dataset(s) & SUS-MG Integrated Cardiology Cohort v2.1 (hospitals from FHEMIG public network, HC-UFMG and Risoleta Tolentino Neves Hospital) \\ \hline
-Data size & 84,520 unique patients (67,616 for training [80\%] and 16,904 for stratified internal validation [20\%]) \\ \hline
-Time Window & January 01, 2020 to December 31, 2024 \\ \hline
-Pre-processing & • Iterative imputation via MICE (Multivariate Imputation by Chained Equations) for laboratory features with missingness \textless{} 15\%;\newline • Winsorization at 1st and 99th percentiles to dampen sensor measurement artifacts in blood pressure and heart rate;\newline • One-Hot Encoding for high-risk comorbidities and ordinal encoding for SOFA organ failure scores;\newline • Robust median and interquartile range (IQR) normalization for continuous biomarkers. \\ \hline
-Data Privacy and Protection & De-identification under LGPD (Brazilian General Data Protection Law 13,709/2018): direct identifiers removed; salted cryptographic hashing (SHA-256) for medical records; 3-digit postal code truncation; Laplacian noise perturbation on birthdates (\textless{} 30-day error bound). \\ \hline
-Training Data Limitations & • Predominance of tertiary and quaternary reference centers from Minas Gerais (under-representation of rural basic care services);\newline • 2020-2021 timeframe influenced by COVID-19 pandemic hospitalization surges;\newline • Echocardiographic Doppler reports were not structured electronically in earlier historic cohorts (2020-2021). \\ \hline
+Used Dataset(s) & Coorte Integrada SUS-MG Cardiológica v2.1 (hospitais da rede FHEMIG, HC-UFMG e Risoleta Tolentino Neves) \\ \hline
+Data size & 84.520 pacientes únicos (67.616 para treino [80\%] e 16.904 para validação interna estratificada [20\%]) \\ \hline
+Time Window & 01 de janeiro de 2020 a 31 de dezembro de 2024 \\ \hline
+Pre-processing & • Imputação iterativa por MICE (Multivariate Imputation by Chained Equations) para variáveis laboratoriais com ausência \textless{} 15\%;\newline • Winsorização dos percentis 1\% e 99\% para amortecer artefatos de medição em pressão arterial e frequência cardíaca;\newline • Codificação One-Hot para comorbidades de alto risco e codificação ordinal para gravidade da escala SOFA;\newline • Normalização robusta baseada em mediana e intervalo interquartil (IQR) para dados contínuos com distribuição assimétrica. \\ \hline
+Data Privacy and Protection & Anonimização conforme LGPD (Lei 13.709/2018): remoção de identificadores diretos; hashing criptográfico com sal (SHA-256) para prontuário; truncamento de CEP para 3 dígitos; perturbação de ruído laplaciano em datas de nascimento (manutenção da idade com erro \textless{} 30 dias). \\ \hline
+Training Data Limitations & • Predominância de centros de alta complexidade de Minas Gerais (sub-representação de serviços de saúde primária do Norte de MG);\newline • Período de 2020-2021 sofreu impacto da pandemia de COVID-19 (coortes incluíram miocardites virais associadas ao SARS-CoV-2);\newline • Exames ecocardiográficos não foram transcritos estruturadamente na totalidade dos prontuários mais antigos (2020-2021). \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{2.2  Evaluation Data}{OBLIGATORY}
@@ -230,9 +230,9 @@ Training Data Limitations & • Predominance of tertiary and quaternary referenc
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Used Dataset(s) & Independent Multicenter Blind Test Cohort (Clinics Hospital of Ribeirão Preto - USP and Sarah Network) \\ \hline
-Data Size & 14,280 prospectively evaluated patients \\ \hline
-Representativeness & Balanced sample across biological sex (48.4\% female, 51.6\% male) and racial background (54.2\% Black/Brown [Pardos], 43.1\% White, 2.7\% other), covering public and non-profit institutions. \\ \hline
+Used Dataset(s) & Coorte de Teste Cego Multicêntrica Independente (Hospital das Clínicas de Ribeirão Preto - USP e Rede Sarah) \\ \hline
+Data Size & 14.280 pacientes avaliados prospectivamente \\ \hline
+Representativeness & Amostra equilibrada quanto à distribuição por gênero (48.4\% feminino, 51.6\% masculino) e etnias (54.2\% pardos/pretos, 43.1\% brancos, 2.7\% outros), abrangendo unidades públicas e filantrópicas. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 3}{TRAINING AND ARCHITECTURE}
@@ -243,10 +243,10 @@ Representativeness & Balanced sample across biological sex (48.4\% female, 51.6\
 \hline
 Framework / Libraries & XGBoost 2.0.3, Python 3.11.8, Scikit-Learn 1.5.0, SHAP 0.45.0, PyTorch 2.3.1 (CUDA 12.1), Polars 0.20.18 \\ \hline
 Main Hyperparameters & learning\textunderscore\allowbreak rate=0.015, n\textunderscore\allowbreak estimators=650, max\textunderscore\allowbreak depth=6, min\textunderscore\allowbreak child\textunderscore\allowbreak weight=4, subsample=0.82, colsample\textunderscore\allowbreak bytree=0.78, gamma=0.15, reg\textunderscore\allowbreak alpha=0.05, reg\textunderscore\allowbreak lambda=1.20, scale\textunderscore\allowbreak pos\textunderscore\allowbreak weight=3.85 \\ \hline
-Training Hardware & SD-UFMG Supercomputing Cluster: 4x NVIDIA HGX A100 (80GB SXM4 HBM2e), 512 GB RAM ECC DDR4, 2x AMD EPYC 7742 (128 threads vCPU), SSD NVMe PCIe 4.0 3.84 TB \\ \hline
-Training Environment & Linux Ubuntu Server 22.04 LTS Kernel 5.15 with Docker/Kubernetes orchestration in isolated private air-gapped network \\ \hline
-Training Time & 3 hours, 42 minutes, and 18 seconds (including Optuna Bayesian hyperparameter search over 120 iterations) \\ \hline
-Validation strategy & Stratified cross-validation with k=10 folds repeated with 5 distinct random seeds (Nested Stratified K-Fold) \\ \hline
+Training Hardware & Cluster Supercomputacional SD-UFMG: 4x NVIDIA HGX A100 (80GB SXM4 HBM2e), 512 GB RAM ECC DDR4, 2x AMD EPYC 7742 (128 threads vCPU), SSD NVMe PCIe 4.0 3.84 TB \\ \hline
+Training Environment & Linux Ubuntu Server 22.04 LTS Kernel 5.15 com orquestração Docker/Kubernetes em rede privada isolada (Air-Gapped) \\ \hline
+Training Time & 3 horas, 42 minutos e 18 segundos (com busca bayesiana de hiperparâmetros por Optuna em 120 iterações) \\ \hline
+Validation strategy & Validação cruzada estratificada em k=10 folds repetida com 5 sementes aleatórias distintas (Nested Stratified K-Fold) \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{3.2  Influencing Factors in Performance}{OBLIGATORY}
@@ -255,10 +255,10 @@ Validation strategy & Stratified cross-validation with k=10 folds repeated with 
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Group Factors & Stratified evaluation across age groups (\textless{}40, 40-59, 60-74, $\ge$75 years), biological sex, type 2 diabetes presence, and baseline glomerular filtration rate. \\ \hline
-Instrumental Factors & Calibration and tolerance of troponin assays across different diagnostic manufacturers (Roche Elecsys vs. Abbott ARCHITECT); variations in HL7/JSON formatting. \\ \hline
-Environment Factors & Winter seasonality with respiratory infection peaks and cardiovascular ICU bed overload; documented regional thermal swings. \\ \hline
-Expected Data Drift & Temporal drift induced by introduction of novel drug protocols (SGLT2 inhibitors) and seasonal infectious waves altering baseline biomarker distributions. \\ \hline
+Group Factors & Estratificação prévia por faixas etárias (\textless{}40, 40-59, 60-74, $\ge$75 anos), sexo biológico, presença de diabetes mellitus tipo 2 e taxa de filtração glomerular inicial. \\ \hline
+Instrumental Factors & Calibração e tolerância a medições de troponina entre diferentes fabricantes de ensaios laboratoriais (Roche Elecsys vs. Abbott ARCHITECT); variações de formato de saída estruturada HL7/JSON. \\ \hline
+Environment Factors & Sazonalidade de inverno com pico de internações respiratórias e sobrecarga de leitos cardiovasculares; oscilações térmicas regionais documentadas. \\ \hline
+Expected Data Drift & Deriva temporal induzida pela introdução de novos protocolos medicamentosos (inibidores de SGLT2) e novas variantes infecciosas que alteram o perfil basal de biomarcadores. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 4}{PERFORMANCE EVALUATION}
@@ -267,9 +267,9 @@ Expected Data Drift & Temporal drift induced by introduction of novel drug proto
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Primary Metrics & AUROC (Area Under ROC Curve), AUPRC (Area Under Precision-Recall Curve), Sensitivity at 90\% Specificity, Weighted F1-Score \\ \hline
-Secondary Metrics & Brier Score (Calibrated), ECE (Expected Calibration Error), Batch Inference Latency, Decision Curve Analysis (DCA) Net Benefit \\ \hline
-Decision threshold & Operational decision threshold set at p = 0.384, calibrated via Clinical Decision Curve to maximize sensitivity in critical events (tolerating FP \textless{} 15\%) \\ \hline
+Primary Metrics & AUROC (Área sob a Curva ROC), AUPRC (Área sob a Curva Precisão-Recall), Sensibilidade a 90\% de Especificidade, F1-Score Ponderado \\ \hline
+Secondary Metrics & Brier Score Calibrado, ECE (Expected Calibration Error), Latência Média de Inferência por Lote, Net Benefit por Análise de Curva de Decisão (DCA) \\ \hline
+Decision threshold & Threshold operacional definido em p = 0.384, calibrado via Curva de Decisão Clínica para maximizar a sensibilidade em casos críticos (tolerando taxa de FP \textless{} 15\%) \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{4.2  General Results}{OBLIGATORY}
@@ -280,12 +280,12 @@ Decision threshold & Operational decision threshold set at p = 0.384, calibrated
 \hline
 \rowcolor{NavyBluePrimary}
 \textcolor{white}{\textbf{Metric}} & \textcolor{white}{\textbf{Description}} & \textcolor{white}{\textbf{Result}} & \textcolor{white}{\textbf{Confidence Interval (95\%)}} \\ \hline
-AUROC (ROC Curve) & Global discriminative ability between patients with positive vs. negative MACE outcome & 0.924 & [0.912 – 0.936] \\ \hline
-AUPRC (Precision-Recall) & Average precision under severe class imbalance in intensive care setting & 0.857 & [0.839 – 0.874] \\ \hline
-Sensitivity (Recall) & Proportion of cardiovascular events truly identified by the algorithm at optimal threshold & 0.918 (91.8\%) & [0.901 – 0.932] \\ \hline
-Specificity @ 90\% Sensitivity & Ability to correctly rule out patients without adverse outcome under high clinical sensitivity & 0.842 (84.2\%) & [0.825 – 0.858] \\ \hline
-Calibrated Brier Score & Probabilistic accuracy of model predictions (closer to 0.0 indicates superior calibration) & 0.068 & [0.062 – 0.075] \\ \hline
-ECE (Expected Calibration Error) & Weighted average difference between predicted risk probabilities and observed empirical frequencies & 0.021 & [0.016 – 0.028] \\ \hline
+AUROC (Curva ROC) & Capacidade discriminativa global entre pacientes com desfecho MACE positivo vs. negativo & 0.924 & [0.912 – 0.936] \\ \hline
+AUPRC (Precisão-Recall) & Precisão média sob o desbalanceamento intrínseco de classes no cenário de terapia intensiva & 0.857 & [0.839 – 0.874] \\ \hline
+Sensibilidade (Recall) & Proporção de eventos cardiovasculares verdadeiramente identificados pelo algoritmo no limiar ótimo & 0.918 (91.8\%) & [0.901 – 0.932] \\ \hline
+Especificidade @ 90\% Sensibilidade & Capacidade de descartar corretamente pacientes sem desfecho adverso sob alta sensibilidade clínica & 0.842 (84.2\%) & [0.825 – 0.858] \\ \hline
+Brier Score Calibrado & Acurácia probabilística das previsões do modelo (quanto mais próximo de 0.0, melhor a calibração) & 0.068 & [0.062 – 0.075] \\ \hline
+ECE (Expected Calibration Error) & Desvio médio ponderado entre probabilidades estimadas pelo modelo e frequências observadas & 0.021 & [0.016 – 0.028] \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{4.3  Performance by Group}{OBLIGATORY}
@@ -296,12 +296,12 @@ ECE (Expected Calibration Error) & Weighted average difference between predicted
 \hline
 \rowcolor{NavyBluePrimary}
 \textcolor{white}{\textbf{Group}} & \textcolor{white}{\textbf{Category}} & \textcolor{white}{\textbf{Primary Metric}} & \textcolor{white}{\textbf{Result}} & \textcolor{white}{\textbf{$\Delta$ vs. General}} \\ \hline
-Age Group & 18 to 59 years (Young Adults) & AUROC: 0.931 & 0.931 & +0.007 (Superior) \\ \hline
-Age Group & $\ge$ 60 years (Elderly and Very Elderly) & AUROC: 0.919 & 0.919 & -0.005 (Equivalent) \\ \hline
-Biological Sex & Female vs. Male & AUROC: 0.923 vs. 0.925 & 0.923 / 0.925 & $\Delta$ = 0.002 (Strict Parity) \\ \hline
-Coverage Type & Public SUS vs. Private/Insurance & AUROC: 0.921 vs. 0.927 & 0.921 / 0.927 & $\Delta$ = 0.006 (Within 1\% margin) \\ \hline
-Comorbidity & Diabetic vs. Non-Diabetic & AUROC: 0.915 vs. 0.928 & 0.915 / 0.928 & $\Delta$ = 0.013 (Stable Calibration) \\ \hline
-SUS Macroregion & Metropolitan vs. Rural MG & AUROC: 0.926 vs. 0.918 & 0.926 / 0.918 & $\Delta$ = 0.008 (No regional bias) \\ \hline
+Faixa Etária & 18 a 59 anos (Adultos Jovens) & AUROC: 0.931 & 0.931 & +0.007 (Superior) \\ \hline
+Faixa Etária & $\ge$ 60 anos (Idosos e Muito Idosos) & AUROC: 0.919 & 0.919 & -0.005 (Equivalente) \\ \hline
+Sexo Biológico & Feminino vs. Masculino & AUROC: 0.923 vs. 0.925 & 0.923 / 0.925 & $\Delta$ = 0.002 (Paridade Estrita) \\ \hline
+Tipo de Cobertura & SUS Público vs. Convênio/Privado & AUROC: 0.921 vs. 0.927 & 0.921 / 0.927 & $\Delta$ = 0.006 (Dentro da margem de 1\%) \\ \hline
+Comorbidade & Diabéticos vs. Não-Diabéticos & AUROC: 0.915 vs. 0.928 & 0.915 / 0.928 & $\Delta$ = 0.013 (Calibração Estável) \\ \hline
+Macrorregião SUS & Centro vs. Interior de MG & AUROC: 0.926 vs. 0.918 & 0.926 / 0.918 & $\Delta$ = 0.008 (Sem viés regional) \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{4.4  Error analysis}{OBLIGATORY}
@@ -309,9 +309,9 @@ SUS Macroregion & Metropolitan vs. Rural MG & AUROC: 0.926 vs. 0.918 & 0.926 / 0
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-False Positive & Patients with transient troponin elevation due to acute kidney injury without primary myocardial necrosis (estimated FP rate: 8.2\% under threshold 0.384). \\ \hline
-False Negative & Extremely rare instances of fulminant cardiogenic shock in young post-myocarditis patients with atypical symptoms and absent cardiovascular history (FN rate \textless{} 2.1\%). \\ \hline
-Observed Error Patterns & Slight tendency to overestimate risk in polytrauma patients presenting severe rhabdomyolysis (elevation of serum CK and troponin unrelated to acute coronary syndrome). \\ \hline
+False Positive & Pacientes com elevação transitória de troponina decorrente de insuficiência renal aguda pré-renal sem necrose miocárdica primária (taxa estimada de FP: 8.2\% sob threshold 0.384). \\ \hline
+False Negative & Raríssimos casos de choque cardiogênico fulminante em pacientes jovens pós-miocardite aguda com apresentação atípica e ausência de histórico pregresso de cardiopatia (taxa de FN \textless{} 2.1\%). \\ \hline
+Observed Error Patterns & Houve leve tendência a superestimar risco em pacientes politraumatizados com rabdomiólise severa (elevação concomitante de CPK e troponina não associada a síndrome coronariana aguda primária). \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 5}{EQUITY AND ETHICAL CONSIDERATIONS}
@@ -320,9 +320,9 @@ Observed Error Patterns & Slight tendency to overestimate risk in polytrauma pat
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Expected Positive Impacts & • Up to 42 minutes reduction in time-to-request for emergency cardiac catheterization;\newline • Optimized allocation of clinical staffing and coronary ICU beds;\newline • Estimated reduction of 14\% to 18\% in 30-day in-hospital mortality due to undetected cardiogenic shock. \\ \hline
-Expected Negative Impacts & • Potential risk of 'alarm fatigue' among nursing staff if threshold is configured with excessive sensitivity;\newline • Risk of cognitive confirmation bias by junior clinicians if algorithmic recommendation is not critically challenged against in-person physical exam. \\ \hline
-Populations in risk & Indigenous and riverine populations subject to inter-hospital transport delays, whose admission blood gas profiles exhibit advanced respiratory acidosis. \\ \hline
+Expected Positive Impacts & • Redução de até 42 minutos no tempo decorrido até a solicitação de cateterismo cardíaco emergencial;\newline • Alocação otimizada de recursos humanos e leitos de UTI coronariana de alta densidade técnica;\newline • Queda projetada de 14\% a 18\% na taxa de mortalidade hospitalar em 30 dias por choque cardiogênico não detectado precocemente. \\ \hline
+Expected Negative Impacts & • Risco potencial de 'fadiga de alarmes' na equipe de enfermagem se o threshold for configurado com sensibilidade excessiva;\newline • Perigo de ancoragem diagnóstica por profissionais recém-formados se a recomendação algorítmica não for confrontada criticamente com o exame físico presencial. \\ \hline
+Populations in risk & Pacientes indígenas e populações ribeirinhas com transferências tardias de transporte inter-hospitalar, nos quais os parâmetros gasométricos na admissão refletem acidose respiratória avançada de longo curso. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{5.2  Bias and Equity Evaluation}{OBLIGATORY}
@@ -330,11 +330,11 @@ Populations in risk & Indigenous and riverine populations subject to inter-hospi
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Evaluated Sensitive Features & Biological sex, Self-declared race/color, Decenal age group, Municipality of residence, and CadÚnico socioeconomic vulnerability index. \\ \hline
-Used Equity Metrics & Equalized Odds Ratio (EOR $\ge$ 0.92), False Negative Rate Parity (FNR Ratio $\le$ 1.05), and Brier Score Disparity Coefficient. \\ \hline
-Equity Evaluation Results & Null hypothesis test for racial error parity (Black/Brown vs. White) demonstrated p = 0.428 (absence of statistically significant bias at 95\% confidence level). \\ \hline
-Adopted Mitigations & Inverse probability weighting by demographic subgroup vulnerable during training (Sample Weighting Rebalancing); periodic health equity board audit. \\ \hline
-Known Residual Biases & Lower sample density in hospitals from Jequitinhonha and Mucuri valleys, resulting in slightly wider confidence intervals for residents of those macroregions. \\ \hline
+Evaluated Sensitive Features & Sexo biológico, Raça/cor autodeclarada pelo paciente ou responsável, Faixa etária decenal, Município de residência e Indicador de vulnerabilidade socioeconômica (CadÚnico). \\ \hline
+Used Equity Metrics & Equalized Odds Ratio (EOR $\ge$ 0.92), Paridade Demográfica de Falsos Negativos (FNR Ratio $\le$ 1.05) e Coeficiente de Disparidade de Brier \\ \hline
+Equity Evaluation Results & O teste de hipótese para paridade de taxas de falsos negativos entre grupos raciais (pretos/pardos vs. brancos) demonstrou p = 0.428 (ausência de viés estatisticamente significativo sob nível de confiança de 95\%). \\ \hline
+Adopted Mitigations & Reamostragem ponderada inversa por classe e subgrupo demográfico vulnerável durante o treinamento (Sample Weighting Rebalancing); auditoria periódica por comitê de equidade em saúde. \\ \hline
+Known Residual Biases & Menor densidade amostral em hospitais do Vale do Jequitinhonha e Mucuri, resultando em intervalos de confiança discretamente mais largos para residentes dessa macrorregião. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \subsectionbanner{5.3  Regulatory Compliance}{OBLIGATORY}
@@ -342,11 +342,11 @@ Known Residual Biases & Lower sample density in hospitals from Jequitinhonha and
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Risk Classification CFM N° 2454 & Medium-High Risk (Class IIb / Clinical Decision Support under CFM Resolution No. 2,454/2026) \\ \hline
-Ethical Report / CAAE & Certificate of Presentation of Ethical Appreciation (CAAE): 58492023.4.0000.5149 $\cdot$ Approved by CEP/CONEP on 03/15/2024 \\ \hline
-Data Protection Impact Assessment (DPIA) & Data Protection Impact Assessment (DPIA-FIAR-02/2026) audited by UFMG Institutional DPO and archived in restricted repository. \\ \hline
-Fundamental Rights Impact Assessment (FRIA) / (AIA) & Algorithmic Impact Assessment (AIA) conducted in strict compliance with CFM Resolution No. 2,454 and ANPD ethical guidelines. \\ \hline
-EU AI Act Compliance & Classified as High-Risk AI System (EU AI Act 2024/1689 - Annex III, Category 5.a); complete auditable technical documentation available. \\ \hline
+Risk Classification CFM N° 2454 & Médio-Alto Risco (Classe IIb / Software de Apoio à Decisão Médica Crítica conforme Resolução CFM Nº 2.454/2026) \\ \hline
+Ethical Report / CAAE & Certificado de Apresentação de Apreciação Ética (CAAE): 58492023.4.0000.5149 $\cdot$ Aprovado pelo CEP/CONEP em 15/03/2024 \\ \hline
+Data Protection Impact Assessment (DPIA) & Relatório de Impacto à Proteção de Dados Pessoais (DPIA-FIAR-02/2026) auditado pela DPO institucional da UFMG e arquivado com acesso restrito. \\ \hline
+Fundamental Rights Impact Assessment (FRIA) / (AIA) & Avaliação de Impacto Algorítmico (AIA) em conformidade rigorosa com a Norma Regulamentadora CFM Nº 2.454 e com as diretrizes éticas da ANPD. \\ \hline
+EU AI Act Compliance & Classificado como Sistema de IA de Alto Risco (High-Risk AI System - Anexo III, Categoria 5.a do Regulamento da União Europeia - EU AI Act 2024/1689); documentação técnica completa auditável. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 6}{EXPLAINABILITY AND INTERPRETABILITY}
@@ -354,35 +354,35 @@ EU AI Act Compliance & Classified as High-Risk AI System (EU AI Act 2024/1689 - 
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Type of Explainability & Global Explainability (overall feature importance) and Local Patient Explainability (additive Shapley values) \\ \hline
-Methods and Techniques & TreeSHAP (Lundberg et al., Nature MI 2020) with exact decomposition of marginal effects, coupled with waterfall and Force Plots for each individual prediction. \\ \hline
-User Presentation & Responsive web dashboard integrated into electronic health record: displays risk score (0 to 100\%), population percentile, and top 5 clinical variables driving or mitigating risk. \\ \hline
+Type of Explainability & Explicabilidade Global (importância geral de atributos) e Explicabilidade Local por Paciente (valores de Shapley aditivos) \\ \hline
+Methods and Techniques & TreeSHAP (Lundberg et al., Nature MI 2020) com decomposição exata de efeitos marginais, somado a gráficos Waterfall e Force Plots interativos para cada predição individual. \\ \hline
+User Presentation & Dashboard web responsivo integrado ao prontuário eletrônico: exibe a pontuação de risco (0 a 100\%), o percentil populacional e as 5 principais variáveis clínicas que elevaram ou reduziram a probabilidade individual. \\ \hline
 Audit Link & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost/-/blob/main/docs/auditoria_shap_v2.4.md} \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\sectionbanner{SECTION 7}{IMPLEMENTAÇÃO AND OPERATION}
+\sectionbanner{SECTION 7}{IMPLEMENTATION AND OPERATION}
 \infobox{NEW SECTION — missing from original template (Mitchell et al., 2018).}{Essential for projects coming out of research into production or clinical pilot.}
 \subsectionbanner{7.1  Technical Requirements}{OBLIGATORY}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Execution Environment & Python 3.11+ in OCI Docker container with asynchronous microservices architecture (FastAPI, Gunicorn, Uvicorn, Triton Inference Server) \\ \hline
-Dependencies & requirements.txt with cryptographic SHA-256 hashes pinned (Poetry lockfile audited against CVE databases) \\ \hline
-Minimum Hardware Requirements & Production: 4x CPU cores x86\textunderscore\allowbreak 64 @ 2.5GHz, 8 GB RAM, 20 GB SSD storage; optional GPU acceleration (\textless{} 25 ms inference latency) \\ \hline
-Inference Time & 18.4 milliseconds per patient (99th percentile: 34.2 ms under simultaneous concurrent load of 50 requests) \\ \hline
-Expected Integration & RESTful JSON API compliant with HL7 FHIR R4 standard (Resources: Patient, Observation, RiskAssessment); Kafka message streaming for telemetry. \\ \hline
+Execution Environment & Python 3.11+ em contêiner OCI Docker com arquitetura microserviços (FastAPI assíncrono, Gunicorn, Uvicorn, Triton Inference Server) \\ \hline
+Dependencies & requirements.txt com hashes criptográficos SHA-256 fixados (Poetry lockfile auditado contra vulnerabilidades CVE) \\ \hline
+Minimum Hardware Requirements & Ambiente de produção: 4 núcleos de CPU x86\textunderscore\allowbreak 64 @ 2.5GHz, 8 GB RAM, 20 GB de armazenamento SSD; aceleração por GPU opcional (inferência em CPU \textless{} 25 ms) \\ \hline
+Inference Time & 18.4 milissegundos por paciente (percentil 99: 34.2 ms sob carga de 50 requisições simultâneas) \\ \hline
+Expected Integration & API RESTful JSON compatível com padrão HL7 FHIR R4 (Recursos: Patient, Observation, RiskAssessment); mensageria Kafka para telemetria contínua. \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\subsectionbanner{7.2  Monitoring e Maintenance}{OBLIGATORY}
+\subsectionbanner{7.2  Monitoring and Maintenance}{OBLIGATORY}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Performance Monitoring & Centralized inference logging in Prometheus / Grafana tracking daily positive prediction rates and weekly comparisons with real clinical outcomes from SAME. \\ \hline
-Data Drift Detection & Automatic execution of two-sample Kolmogorov-Smirnov test on 14-day sliding windows and PSI (Population Stability Index) calculation; alert triggered if PSI \textgreater{} 0.15. \\ \hline
-Retraining Conditions & • Statistically significant drop in AUROC \textgreater{} 0.04 over two consecutive weeks;\newline • Structural change in clinical ICU treatment protocol;\newline • Maximum chronological interval of 6 months even without observed degradation. \\ \hline
-Technical Manager & Prof. Dr. Lucas Martins Rocha (Responsible AI Engineer / NIAR UFMG) — Email: lucas.rocha@ciia.ufmg.br / CRM-MG Co-responsible: 45.892 \\ \hline
+Performance Monitoring & Log centralizado de inferências no Prometheus / Grafana com medição diária de taxas de predição positiva e comparação semanal com desfechos clínicos reais alimentados pelo SAME. \\ \hline
+Data Drift Detection & Execução automática do teste Kolmogorov-Smirnov bivariado em janelas deslizantes de 14 dias e cálculo do PSI (Population Stability Index); disparo de alerta se PSI \textgreater{} 0.15. \\ \hline
+Retraining Conditions & • Queda estatisticamente significante de AUROC \textgreater{} 0.04 por 2 semanas consecutivas;\newline • Mudança estrutural de protocolo terapêutico de UTI;\newline • Intervalo cronológico máximo de 6 meses mesmo sem degradação observada. \\ \hline
+Technical Manager & Prof. Dr. Lucas Martins Rocha (Engenheiro de IA Responsável / NIAR UFMG) — E-mail: lucas.rocha@ciia.ufmg.br / CRM-MG Co-responsável: 45.892 \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 8}{LIMITATIONS, WARNINGS AND RECOMMENDATIONS}
@@ -390,11 +390,11 @@ Technical Manager & Prof. Dr. Lucas Martins Rocha (Responsible AI Engineer / NIA
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
-Known Abilities & • Excellent discrimination for acute coronary events;\newline • Proven robustness against sparse missing data (up to 20\% missing lab input maintains AUROC \textgreater{} 0.89);\newline • Rigorous probabilistic calibration with Brier Score \textless{} 0.07 across full severity spectrum. \\ \hline
-Known Limitations & • Modest accuracy drop in septic shock patients with concomitant systemic inflammation;\newline • Does not process raw real-time ECG image tracings (requires structured numerical values);\newline • Validation restricted to adults hospitalized in medium and high complexity centers. \\ \hline
-Critical Warnings & WARNING: This software artifact acts exclusively as a triage and clinical decision support tool. Under no circumstances should it replace the sovereign judgment of the attending physician or delay cardiopulmonary resuscitation procedures. \\ \hline
-Use Recommendations & Recommended that any intermediate-risk prediction (between 30\% and 50\%) be immediately corroborated with serial myocardial enzyme assays and bedside clinical examination. \\ \hline
-Future Work (optional) & Multimodal integration in version 3.0 with direct ingestion of raw 12-lead digital ECG waveforms and natural language processing (NLP) on nursing progress notes. \\ \hline
+Known Abilities & • Excelente discriminação em desfechos coronarianos agudos;\newline • Robustez comprovada a dados ausentes esparsos (ausência de até 20\% das variáveis laboratoriais de entrada mantendo AUROC \textgreater{} 0.89);\newline • Calibração probabilística rigorosa com Brier Score \textless{} 0.07 em todo o espectro de gravidade. \\ \hline
+Known Limitations & • Redução modesta de acurácia em pacientes com choque séptico não-cardiogênico associado (distúrbio inflamatório sistêmico concomitante);\newline • Não processa imagens puras de ECG em tempo real (necessita de valores numéricos estruturados);\newline • Validação restrita a adultos internados em centros de média e alta complexidade hospitalar. \\ \hline
+Critical Warnings & ATENÇÃO: Este artefato de software atua exclusivamente como ferramenta de triagem e auxílio à tomada de decisão clínica. Em nenhuma hipótese deve substituir o julgamento soberano do médico assistente ou postergar manobras de reanimação cardiopulmonar de emergência. \\ \hline
+Use Recommendations & Recomenda-se que qualquer predição de risco intermediário (entre 30\% e 50\%) seja imediatamente corroborada com dosagem seriada de enzimas miocárdicas e discussão em passagem de plantão clínico. \\ \hline
+Future Work (optional) & Integração multimodal na versão 3.0 com ingestão direta das 12 derivações brutas do Eletrocardiograma digital e análise de linguagem natural (NLP) sobre as notas de evolução de enfermagem. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \sectionbanner{SECTION 9}{VERSIONING AND CARD HISTORY}
@@ -404,10 +404,10 @@ Future Work (optional) & Multimodal integration in version 3.0 with direct inges
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
 \hline
 Version & 2.4.1 \\ \hline
-Update Description & Version 2.4.1: Enhanced isotonic calibration for diabetic subgroup and inclusion of racial parity metrics under CFM Resolution No. 2,454/2026. \\ \hline
+Update Description & Versão 2.4.1: Calibração isotônica aprimorada para subgrupo de pacientes diabéticos e inclusão de métricas de paridade racial em atendimento à Resolução CFM 2.454/2026. \\ \hline
 Last Modified & 06/10/2026 \\ \hline
 Source Code & Git Tag: v2.4.1 (commit sha256: 8f4a9b2c3d1e0f7a6b5c4d3e2f1a0b9c8d7e6f5a) \\ \hline
-Change History & • v2.4.1 (10/2026): Updated isotonic calibration, racial equity audit, and operational threshold refinement.\newline • v2.3.0 (06/2026): Migration to XGBoost 2.0 and native HL7 FHIR R4 endpoint integration.\newline • v2.0.0 (01/2026): First prospective multicenter clinical validation.\newline • v1.0.0 (10/2025): Initial academic proof-of-concept release. \\ \hline
+Change History & • v2.4.1 (10/2026): Calibração isotônica atualizada, auditoria de equidade racial e correção de limiar operacional.\newline • v2.3.0 (06/2026): Migração para XGBoost 2.0 e inclusão de endpoints FHIR R4.\newline • v2.0.0 (01/2026): Primeira validação clínica multicêntrica prospectiva.\newline • v1.0.0 (10/2025): Versão inicial de prova de conceito acadêmica. \\ \hline
 \end{tabularx}
 \vspace{3pt}
 \footerdisclaimer{Adapted from Mitchell et al. (2018) "Model Cards for Model Reporting" $\cdot$ ACM FAccT 2019 $\cdot$ Incorporates practices from Hugging Face Model Card Guidebook, NVIDIA Model Card++, EU AI Act (2024) and CFM Nº 2454.}

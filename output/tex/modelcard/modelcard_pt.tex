@@ -349,7 +349,7 @@ Avaliação de Impacto Algorítmico (AIA) & Avaliação de Impacto Algorítmico 
 Conformidade EU AI Act & Classificado como Sistema de IA de Alto Risco (High-Risk AI System - Anexo III, Categoria 5.a do Regulamento da União Europeia - EU AI Act 2024/1689); documentação técnica completa auditável. \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\sectionbanner{SEÇÃO 7}{EXPLICABILIDADE E INTERPRETABILIDADE}
+\sectionbanner{SEÇÃO 6}{EXPLICABILIDADE E INTERPRETABILIDADE}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
@@ -360,9 +360,9 @@ Apresentação ao Usuário & Dashboard web responsivo integrado ao prontuário e
 Link para Auditoria & \url{https://gitlab.ufmg.br/ciia-saude/fiar-meta1/cardiorisk-xgboost/-/blob/main/docs/auditoria_shap_v2.4.md} \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\sectionbanner{SEÇÃO 8}{IMPLANTAÇÃO E OPERAÇÃO}
+\sectionbanner{SEÇÃO 7}{IMPLANTAÇÃO E OPERAÇÃO}
 \infobox{SEÇÃO NOVA — ausente no template original (Mitchell et al., 2018).}{Essencial para projetos que saem de pesquisa para produção ou piloto clínico.}
-\subsectionbanner{8.1  Requisitos Técnicos}{OBRIGATÓRIO}
+\subsectionbanner{7.1  Requisitos Técnicos}{OBRIGATÓRIO}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
@@ -374,7 +374,7 @@ Tempo de inferência & 18.4 milissegundos por paciente (percentil 99: 34.2 ms so
 Integração esperada & API RESTful JSON compatível com padrão HL7 FHIR R4 (Recursos: Patient, Observation, RiskAssessment); mensageria Kafka para telemetria contínua. \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\subsectionbanner{8.2  Monitoramento e Manutenção}{OBRIGATÓRIO}
+\subsectionbanner{7.2  Monitoramento e Manutenção}{OBRIGATÓRIO}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
@@ -385,7 +385,7 @@ Critério de retreinamento & • Queda estatisticamente significante de AUROC \t
 Responsável técnico & Prof. Dr. Lucas Martins Rocha (Engenheiro de IA Responsável / NIAR UFMG) — E-mail: lucas.rocha@ciia.ufmg.br / CRM-MG Co-responsável: 45.892 \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\sectionbanner{SEÇÃO 9}{LIMITAÇÕES, AVISOS E RECOMENDAÇÕES}
+\sectionbanner{SEÇÃO 8}{LIMITAÇÕES, AVISOS E RECOMENDAÇÕES}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}
 \noindent\begin{tabularx}{\textwidth}{|>{\columncolor{LightBlueBg}\raggedright\sloppy\hyphenpenalty=10000\exhyphenpenalty=10000\bfseries\color{NavyBluePrimary}\arraybackslash}p{0.2866\textwidth}|>{\raggedright\arraybackslash}X|}
@@ -397,7 +397,7 @@ Recomendações de uso & Recomenda-se que qualquer predição de risco intermedi
 Trabalhos futuros (opcional) & Integração multimodal na versão 3.0 com ingestão direta das 12 derivações brutas do Eletrocardiograma digital e análise de linguagem natural (NLP) sobre as notas de evolução de enfermagem. \\ \hline
 \end{tabularx}
 \vspace{3pt}
-\sectionbanner{SEÇÃO 10}{VERSIONAMENTO E HISTÓRICO DO CARD}
+\sectionbanner{SEÇÃO 9}{VERSIONAMENTO E HISTÓRICO DO CARD}
 \infobox{SEÇÃO NOVA — referência às melhores práticas atuais de MLOps.}{Essencial para rastreabilidade: relaciona cada versão do modelo aos dados e código que a geraram.}
 \renewcommand{\arraystretch}{1.22}
 \arrayrulecolor{TableBorder}

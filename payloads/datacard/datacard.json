@@ -30,22 +30,6 @@
   "contem_dados_pessoais": "Sim, a base original coletava dados pessoais e sensíveis, tendo sido integralmente submetida a processo rigoroso de desidentificação, pseudo-anonimização e agregação estatística em conformidade com o Art. 11 e Art. 13 da LGPD.",
   "tipos_spii": "Dados pessoais sensíveis de saúde (condições patológicas prévias, laudos de biomarcadores cardíacos e histórico cirúrgico), raça/cor autodeclarada e recortes geográficos macrorregionais.",
   "dados_criancas": "Não (critério de corte rigoroso com exclusão de pacientes menores de 18 anos completos na data da internação, conforme protocolo aprovado pelo CEP).",
-  "sensivel_1_campo": "id_paciente_hash",
-  "sensivel_1_tipo": "Identificador do Paciente / Prontuário",
-  "sensivel_1_intencional": "Sim",
-  "sensivel_1_protecao": "Hashing criptográfico SHA-256 irreversível com sal rotativo e eliminação das tabelas de correspondência original",
-  "sensivel_2_campo": "data_admissao_pert",
-  "sensivel_2_tipo": "Data de Atendimento / Temporal",
-  "sensivel_2_intencional": "Sim",
-  "sensivel_2_protecao": "Perturbação aleatória laplaciana uniforme (deslocamento controlado de +/- 15 dias preservando intervalos relativos)",
-  "sensivel_3_campo": "municipio_residencia_macro",
-  "sensivel_3_tipo": "Localização Geográfica",
-  "sensivel_3_intencional": "Sim",
-  "sensivel_3_protecao": "Generalização para Macrorregião de Saúde SUS (garantindo k-anonimato k ≥ 5 para todas as partições geográficas)",
-  "sensivel_4_campo": "raca_cor_autodeclarada",
-  "sensivel_4_tipo": "Dado Sensível (Art. 11 LGPD)",
-  "sensivel_4_intencional": "Sim",
-  "sensivel_4_protecao": "Codificação padronizada segundo categorias censitárias do IBGE, sem cruzamento com dados cadastrais externos",
   "base_legal": "Art. 7º, inciso IV e Art. 11, inciso II, alínea 'c' da Lei Federal 13.709/2018 (LGPD) — realização de estudos por órgão de pesquisa científica pública e tutela da saúde, com anonimização mandatória.",
   "parecer_caae": "CAAE: 58492023.4.0000.5149 · Parecer Consubstanciado do CEP/CONEP Nº 6.241.809 (Aprovado em 15/03/2024)",
   "tcle_dispensa": "Dispensa de Termo de Consentimento Livre e Esclarecido (TCLE) formalmente aprovada pelo Comitê de Ética em Pesquisa, com base na Resolução CNS Nº 466/2012 e CNS Nº 510/2016, decorrente da inviabilidade operacional de contato com coorte retrospectiva massiva em cenário de emergência.",
@@ -85,18 +69,6 @@
   "proxima_versao": "1.4.0",
   "proxima_data": "15/04/2027",
   "mudancas_esperadas": "• Incorporação de séries temporais digitalizadas brutas de eletrocardiogramas (ECG) de 12 derivações em formato padrão DICOM-ECG / XML;\n• Expansão da cobertura geográfica com adição de leitos de UTI de 3 hospitais regionais do Triângulo Mineiro e Sul de Minas;\n• Disponibilização de pipeline de interoperabilidade direta com modelos FHIR R4 via API REST segura.",
-  "termo_1": "MACE (Major Adverse Cardiac Events)",
-  "definicao_1": "Desfecho clínico composto utilizado em ensaios cardiovasculares que compreende óbito por causas cardiovasculares, infarto agudo do miocárdio não fatal e acidente vascular cerebral (AVC) isquêmico ou hemorrágico em até 30 dias.",
-  "fonte_1": "American Heart Association / American College of Cardiology (AHA/ACC Task Force Guidelines, 2023)",
-  "termo_2": "OMOP-CDM",
-  "definicao_2": "Observational Medical Outcomes Partnership Common Data Model: padrão internacional aberto de modelagem que harmoniza dados de prontuários eletrônicos heterogêneos sob vocabulários médicos controlados e padronizados.",
-  "fonte_2": "OHDSI Consortium (Observational Health Data Sciences and Informatics — ohdsi.org)",
-  "termo_3": "S/PII (Sensitive / Personally Identifiable Information)",
-  "definicao_3": "Informação pessoal e sensível relativa a pessoa natural identificada ou identificável, incluindo dados genéticos, biométricos e registros referentes à saúde e vida sexual nos termos da Lei Geral de Proteção de Dados.",
-  "fonte_3": "Lei Federal Nº 13.709/2018 (Artigo 5º, incisos I e II e Artigo 11)",
-  "reflexao_1": "A coexistência de prontuários híbridos (papel e eletrônico) em algumas unidades durante o período pandêmico inicial (2020-2021) gerou taxas superiores de dados ausentes em exames complementares secundários, sendo documentada de forma transparente para alertar pesquisadores quanto ao risco de viés de atrito.",
-  "reflexao_2": "A exclusão consciente de notas clínicas textuais em linguagem natural (relatórios médicos e de enfermagem desestruturados) foi adotada para garantir risco zero de vazamento acidental de quase-identificadores e dados de familiares mencionados em texto livre.",
-  "reflexao_3": "Modelos treinados nesta coorte devem ser submetidos obrigatoriamente a testes de estresse e recalibração externa caso aplicados em populações fora de Minas Gerais, considerando a variabilidade do perfil epidemiológico e da infraestrutura hospitalar entre os estados brasileiros.",
   "campos_sensiveis": [
     {
       "campo": "id_paciente_anonimizado",
@@ -161,5 +133,10 @@
       "definicao": "Propriedade de privacidade formal onde cada registro em um conjunto de dados é indistinguível de pelo menos k-1 outros registros em relação a seus quase-identificadores demográficos.",
       "fonte": "Sweeney, L. k-anonymity: A model for protecting privacy. IJUFKS, 2002."
     }
+  ],
+  "reflexoes": [
+    "A coexistência de prontuários híbridos (papel e eletrônico) em algumas unidades durante o período pandêmico inicial (2020-2021) gerou taxas superiores de dados ausentes em exames complementares secundários, sendo documentada de forma transparente para alertar pesquisadores quanto ao risco de viés de atrito.",
+    "A exclusão consciente de notas clínicas textuais em linguagem natural (relatórios médicos e de enfermagem desestruturados) foi adotada para garantir risco zero de vazamento acidental de quase-identificadores e dados de familiares mencionados em texto livre.",
+    "Modelos treinados nesta coorte devem ser submetidos obrigatoriamente a testes de estresse e recalibração externa caso aplicados em populações fora de Minas Gerais, considerando a variabilidade do perfil epidemiológico e da infraestrutura hospitalar entre os estados brasileiros."
   ]
 }
